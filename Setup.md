@@ -56,10 +56,8 @@ flowchart LR
     Screens -->|"reads"| Input
     Screens -->|"draws through"| Draw[DrawManager]
     Screens -->|"high scores"| File[FileManager]
-    Screens -->|"GameScreen updates"| Entity["entity: Ship, EnemyShip, Bullet"]
-    Screens -->|"GameScreen, Shop"| Item["item: drops and effects"]
-    Screens -->|"Shop, Customize"| Shop["shop: catalog and skins"]
-    Screens -->|"plays"| Sound["engine.soundEngine"]
+    Screens -->|"GameScreen updates"| Entity["entity: ships, bullets"]
+    Screens -->|"items, purchases, sound"| Features["item, shop, engine.soundEngine"]
 ```
 
 `engine` and `screen` import each other: `Core` creates the screens, and `DrawManager` uses `MenuItem` and `Starfield`. Do not add new cycles without a reason.
