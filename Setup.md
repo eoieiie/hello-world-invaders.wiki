@@ -25,18 +25,23 @@ The game starts in `engine.Core.main`, which creates the window and then loops o
 ```mermaid
 flowchart TD
     Start([Core.main]) --> Title["TitleScreen (code 1)"]
-    Title -->|"Play (2)"| Tutorial[TutorialScreen]
     Title -->|"3 to 7"| Menu["High scores (3), Settings (4), Shop (5),<br/>Achievements (6), Customize (7)"]
     Menu -->|"ESC (1)"| Title
     Title -->|"Exit (0)"| End([Game closes])
-    Tutorial -->|"ESC (1)"| Title
-    Tutorial -->|"Finish or S (2)"| Game["GameScreen, one per level"]
+    Title -->|"Play (2)"| Flow["Game flow, below"]
+    Flow -->|"ESC (1)"| Title
+```
+
+**Game flow (code 2):**
+
+```mermaid
+flowchart TD
+    Tutorial[TutorialScreen] -->|"Finish or S"| Game["GameScreen, one per level"]
     Game -->|"Next level"| Game
     Game -->|"Diamonds pending"| CashOut[CashOutScreen]
     CashOut -->|Continue| Game
     CashOut -->|"Cash out"| Score[ScoreScreen]
-    Game -->|"No lives left or last level done"| Score
-    Score -->|"ESC (1)"| Title
+    Game -->|"Game over or last level done"| Score
     Score -->|"Space (2)"| Tutorial
 ```
 
@@ -46,27 +51,15 @@ An unknown code logs a warning and returns to the menu. Between levels, `Core` b
 
 ```mermaid
 flowchart LR
-    subgraph engine
-        Core
-        Frame
-        Input[InputManager]
-        Draw[DrawManager]
-        File[FileManager]
-    end
-    subgraph screen
-        Screens["Screen subclasses"]
-        Game[GameScreen]
-    end
-    Core -->|"creates and runs"| Screens
-    Core -->|"creates and runs"| Game
-    Frame -->|"sends key and mouse events"| Input
+    Core -->|"creates and runs"| Screens["screen: one class per screen"]
+    Frame -->|"key and mouse events"| Input[InputManager]
     Screens -->|"reads"| Input
-    Screens -->|"draws through"| Draw
-    Screens -->|"high scores"| File
-    Game -->|"owns and updates"| Entity["entity: Ship, EnemyShip, Bullet ..."]
-    Game --> Item["item: drops and effects"]
-    Screens -->|"Shop and Customize"| Shop["shop: catalog and skins"]
-    Screens --> Sound["engine.soundEngine: SoundManager"]
+    Screens -->|"draws through"| Draw[DrawManager]
+    Screens -->|"high scores"| File[FileManager]
+    Screens -->|"GameScreen updates"| Entity["entity: Ship, EnemyShip, Bullet"]
+    Screens -->|"GameScreen, Shop"| Item["item: drops and effects"]
+    Screens -->|"Shop, Customize"| Shop["shop: catalog and skins"]
+    Screens -->|"plays"| Sound["engine.soundEngine"]
 ```
 
 `engine` and `screen` import each other: `Core` creates the screens, and `DrawManager` uses `MenuItem` and `Starfield`. Do not add new cycles without a reason.
