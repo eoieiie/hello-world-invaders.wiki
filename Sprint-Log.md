@@ -1,8 +1,6 @@
 # Sprint Log
 
-## 2026-11-03 (Tue) — Sprint 1
-
-Second-half workflow and responsibilities
+## 2026-11-03 (Tue) — Second-half workflow and responsibilities
 
 Decided:
 - Use `eoieiie/hello-world-invaders` for second-half development, with Jira for task tracking and the Wiki for team records. Write GitHub, Jira, Wiki, and Slack content in English; Korean is acceptable on KakaoTalk.
