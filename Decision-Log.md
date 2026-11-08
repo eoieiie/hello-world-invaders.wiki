@@ -125,61 +125,57 @@ identify code quality issues, and track improvements across sprints.
 
 ### Comparison
 
-Identify three static analysis tools
-
 We reviewed widely used static analysis tools suitable for Java projects and selected PMD, Checkstyle, and SonarQube Cloud for comparison based on our project's code quality management needs.
 
-Resaerch the advantages, and disadvantages of each tool
+#### PMD
 
-PMD
+**Advantages**
 
-Advantages
+- Detects various code quality issues, such as unused variables, unnecessary code, and poor coding practices.
 
-Detects various code quality issues, such as unused variables, unnecessary code, and poor coding practices.
+- Identifies methods and classes with high code complexity.
 
-Identifies methods and classes with high code complexity.
+**Disadvantages**
 
-Disadvantages
+- May report rule violations even in valid code (false positives).
 
-May report rule violations even in valid code (false positives).
+- Requires initial configuration of analysis rules suitable for the project.
 
-Requires initial configuration of analysis rules suitable for the project.
+- Has limitations in detecting runtime errors and complex logical errors.
 
-Has limitations in detecting runtime errors and complex logical errors.
+#### Checkstyle
 
-Checkstyle
+**Advantages**
 
-Advantages
+- Ensures consistent coding styles, including indentation, spacing, braces, and line length.
 
-Ensures consistent coding styles, including indentation, spacing, braces, and line length.
+- Checks naming conventions for classes, methods, and variables.
 
-Checks naming conventions for classes, methods, and variables.
+- Checks the presence, format, and tags of Javadoc comments.
 
-Checks the presence, format, and tags of Javadoc comments.
+**Disadvantages**
 
-Disadvantages
+- Has limitations in detecting complex logical errors and runtime issues.
 
-Has limitations in detecting complex logical errors and runtime issues.
+- Supports some complexity checks but provides less comprehensive maintainability analysis than PMD.
 
-Supports some complexity checks but provides less comprehensive maintainability analysis than PMD.
+#### SonarQube Cloud
 
-SonarQube Cloud
+**Advantages**
 
-Advantages
+- Provides comprehensive analysis of maintainability issues, code complexity, and code duplication.
 
-Provides comprehensive analysis of maintainability issues, code complexity, and code duplication.
+- Tracks changes in code quality metrics through repeated analysis.
 
-Tracks changes in code quality metrics through repeated analysis.
+- Provides a web dashboard to visualize analysis results.
 
-Provides a web dashboard to visualize analysis results.
+- Integrates with GitHub to automate code quality analysis.
 
-Integrates with GitHub to automate code quality analysis.
+**Disadvantages**
 
-Disadvantages
+- The free plan has limitations on the number of users, code size, and certain features.
 
-The free plan has limitations on the number of users, code size, and certain features.
-
-Is less specialized in detailed coding style checks, such as indentation and Javadoc, compared to Checkstyle.
+- Is less specialized in detailed coding style checks, such as indentation and Javadoc, compared to Checkstyle.
 
 ### Proposed decision
 
@@ -189,20 +185,27 @@ Adopt SonarQube Cloud as our static analysis tool.
 
 SonarQube Cloud provides comprehensive analysis of maintainability issues, code complexity, and code duplication, which are important aspects of our project's code quality management.
 
-Checkstyle is effective at maintaining consistent coding styles, but it has limitations in analyzing maintainability issues such as code complexity and code duplication.
+Checkstyle is effective at enforcing coding conventions and includes
+some complexity checks. However, it does not by itself provide the
+centralized quality dashboard we want for tracking improvements
+across sprints.
 
-PMD offers similar features to SonarQube Cloud, including complexity analysis and code duplication detection. However, additional configuration is required to continuously track and visualize analysis results.
+PMD supports code quality and complexity checks, while its CPD tool
+detects duplicated code. Tracking and visualizing results over time
+requires additional setup.
 
 In contrast, SonarQube Cloud provides a web dashboard that makes it easy to review analysis results and compare code quality metrics over time.
 
 Although SonarQube Cloud is less specialized in detailed coding style checks than Checkstyle, we determined that measuring and continuously monitoring code complexity and maintainability are more important for our project.
 
-Therefore, we selected SonarQube Cloud as our static analysis tool because it allows us to regularly measure code quality metrics and effectively track improvements over time.
+Therefore, we propose adopting SonarQube Cloud to regularly measure code quality and track improvements across sprints.
 
 ### Validation and follow-up
 
-We plan to verify that SonarQube Cloud can analyze our Java project successfully and provide the required quality metrics, including warning counts and complexity measurements.
+We will verify that SonarQube Cloud can analyze our Java project successfully and that the selected plan supports our required analysis features and quality profile configuration.
 
 We will clarify which complexity metric to use for the “methods with complexity over 10” measure and record cyclomatic and cognitive complexity separately.
+
+After two weeks of use, we will review the setup effort, usefulness of findings, and limitations of the selected plan.
 
 After two weeks of use, we will review the setup effort, usefulness of findings, and limitations of the selected plan to determine whether SonarQube Cloud continues to meet our team's needs.
