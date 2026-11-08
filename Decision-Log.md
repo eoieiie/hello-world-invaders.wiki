@@ -206,6 +206,4 @@ We will verify that SonarQube Cloud can analyze our Java project successfully an
 
 We will clarify which complexity metric to use for the “methods with complexity over 10” measure and record cyclomatic and cognitive complexity separately.
 
-After two weeks of use, we will review the setup effort, usefulness of findings, and limitations of the selected plan.
-
-After two weeks of use, we will review the setup effort, usefulness of findings, and limitations of the selected plan to determine whether SonarQube Cloud continues to meet our team's needs.
+After two weeks of use, we will review the setup usefulness of findings, and limitations of the selected plan to determine whether SonarQube Cloud continues to meet our team's needs.
