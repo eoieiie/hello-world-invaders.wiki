@@ -24,12 +24,19 @@ Numbers come from the GitHub Actions run history and the pull requests themselve
 4. **CI has not failed yet.** 9 runs, 9 passes. That does not prove it is useless: in the first half the smoke test caught a game that compiled but would not start. It means we have no second-half evidence yet either way.
 5. **Unit tests are not yet a required check.** The job exists only on PR #6. After PR #6 merges, `Unit tests` is added to the required checks on main.
 
+## Update, Nov 9
+
+- Jira key check (part of PR title) added on Nov 9 in PR #7. Runs and catches are counted from next week.
+- CODEOWNERS now requests Jaeone for screen files and Hyeokjun for shared files. Whether this shortens review wait is checked in the Sprint 2 metrics.
+- Lesson: a human review found a hole in a new automated check before it went live. The check alone would not have told us.
+
 ## Incidents
 
 | Date | What happened | How we found it | Fix |
 |---|---|---|---|
 | Nov 3 | After moving to the new repository, three workflows (PR title, review reminder, release) were still guarded to the old repository name, so they were skipped without any error | Release showed "skipped" on the import commit | eddfb39 |
-| Nov 6 | PR #6 branch used a lowercase key (`hw-23`), which Jira does not link | Code review | PR #7 adds a Jira key check (HW-77) |
+| Nov 6 | PR #6 branch used a lowercase key (`hw-23`), which Jira does not link | Code review | PR #7 adds a Jira key check (HW-77), merged Nov 9 |
+| Nov 8 | The new Jira key check would have passed an untouched PR template, because the template comment contains the example key `HW-12` | Jaeone ran the check against the template while reviewing PR #7 | HTML comments are stripped before the check (c12b0cd) |
 
 ## Setup time
 
