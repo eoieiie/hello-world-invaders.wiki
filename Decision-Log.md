@@ -379,3 +379,28 @@ something different (ends the run).
   existing screens.
 - At the review date, check whether any new screen used green for something
   that is off or locked, and whether the wider rule caused review arguments.
+
+---
+
+## Schedule: feature freeze moved to Nov 24
+
+Date: 2026-11-10
+
+Related issue: HW-85
+
+Status: Accepted (Byeongjoo)
+
+### Context
+The plan froze features on Fri Dec 4, four days before the presentation. Exams in other courses fall in the last weeks of the semester, so bug fixing and presentation work would land in the busiest time for everyone.
+
+### Decision
+- Features until Tue Nov 24, the end of Sprint 3. After that, only bug fixes, tests and refactoring.
+- Final release on Dec 1. Sprint 5 is for small fixes and the presentation.
+- Hours stay at about 6 per person per week. We cut scope, not add hours.
+
+### Trade-offs
+- Two feature sprints instead of three. Proposals that do not fit, such as HW-63, wait or are dropped, and the reason is recorded.
+- Refactoring the most complex methods moves after the freeze, so it conflicts with fewer feature PRs.
+
+### Review
+At Sprint 4 planning on Nov 24: how many planned stories were merged by the freeze, and what was dropped and why.
