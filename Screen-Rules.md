@@ -44,6 +44,11 @@ drawManager.drawScreenTitle(this, MenuItem.HIGH_SCORES.getTitle());
   case**: `"Tutorial"`, not `"TUTORIAL"`.
 - Gameplay screens have no title.
 
+**If your screen extends `MenuScreen`, this rule is kept for you.** Since
+PR #9, `MenuScreen` calls `drawScreenTitle` with whatever your `getTitle()`
+returns, so all you write is the string. A new screen reached from the main
+menu should extend `MenuScreen` instead of `Screen`.
+
 ### 2. One footer, through `drawKeyHints`
 
 ```java
@@ -55,6 +60,17 @@ drawManager.drawKeyHints(this, "arrows adjust, esc back");
   a key hint any other way puts it at a different height in a different colour.
 - **One footer per screen.** If you need to say more, shorten it.
 
+**If your screen extends `MenuScreen`, this rule is kept for you.**
+`MenuScreen` draws exactly one footer through `drawKeyHints`, and it defaults
+to `esc back`. Override `getKeyHints()` only when the screen has more keys
+than ESC; the wording still has to follow rule 3. New menu screens should
+extend `MenuScreen`.
+
+> **For now:** `MenuScreen.update()` is `final` and only handles ESC, so a
+> screen with its own input (Settings, Shop, Customize, Achievements) cannot
+> move onto it yet. That needs an input hook first — the follow-up named in
+> PR #9. Until then those screens keep calling the helpers directly.
+
 ### 3. Footer wording
 
 - **Lower case throughout**, key names included: `esc`, `space`, `s`, `p`.
@@ -63,8 +79,10 @@ drawManager.drawKeyHints(this, "arrows adjust, esc back");
   `space select`, not `space to select`.
 - Slashes join alternatives with no spaces around them: `up/down row`,
   `w+s/arrows move`.
-- `esc back` is the default last item. Use something else only when ESC does
-  not go back — Cash out ends the run, so it says `esc cash out and end run`.
+- `esc back` is the default last item, including on Tutorial, where ESC
+  returns to the main menu (decided 10 November, see [[Decision Log]]). Use
+  something else only when ESC does not go back — Cash out ends the run, so it
+  says `esc cash out and end run`.
 
 Examples that follow the rule:
 
@@ -94,6 +112,11 @@ hand:
 | Disabled row | dark grey | `drawMenuRow` |
 | Footer hint | grey | `drawKeyHints` |
 
+**Green means selected, on, or available.** Besides the title and the selected
+row, a screen may use green for a state that is *on*, *active* or *unlocked* —
+as Customize and Shop already do. Green must never mark something that is
+off, locked or unavailable. (Decided 10 November, see [[Decision Log]].)
+
 ### 6. Rows go through `drawMenuRow`
 
 ```java
@@ -115,6 +138,7 @@ close.
 | Footer placement, colour, auto-shrink | `DrawManager.drawKeyHints` |
 | Row colours, selected markers, disabled state | `DrawManager.drawMenuRow` |
 | Screen titles | `MenuItem.getTitle()` |
+| Title, one footer and ESC back for menu screens | `MenuScreen` (since PR #9) |
 
 How the screens fit together is in [[Setup]].
 
@@ -122,16 +146,17 @@ How the screens fit together is in [[Setup]].
 
 ## Current state
 
-Checked against `main` on 5 November.
+Checked against `main` on 5 November. High scores and Tutorial rows updated
+10 November.
 
 | Screen | Title | Footer | Follows the rules |
 |---|---|---|---|
 | Title | — | `w+s/arrows move, space select, esc exit` / `arrows to choose, space ok, esc cancel` | Yes |
-| High scores | `MenuItem.HIGH_SCORES` | `esc back` | Yes |
+| High scores | `MenuItem.HIGH_SCORES` | `esc back` (`MenuScreen` default) | Yes — extends `MenuScreen` since PR #9 |
 | Settings | `MenuItem.SETTINGS` | `drag volume, arrows adjust, esc back` | Yes |
 | Achievements | `MenuItem.ACHIEVEMENTS` | `left right page, up down move, esc back` | Yes |
 | Customize | `MenuItem.SHIP_SELECT` | `up/down row, left/right change, esc back` | Yes |
-| Tutorial | `"Tutorial"` | `s skip to stage 1, esc menu` | See decision 2 |
+| Tutorial | `"Tutorial"` | `s skip to stage 1, esc menu` | **No** — should say `esc back` |
 | Cash out | `"Level N ..."` | `esc cash out and end run` | Second hint breaks rule 2 |
 | Shop | `MenuItem.SHOP` | `arrows/click select \| C coins \| V diamonds \| esc back` | **No** |
 | Game | — | `P to pause` / `w+s / arrows to move, space to select, P to resume` | **No** |
@@ -151,6 +176,8 @@ Checked against `main` on 5 November.
    drawn with `drawCenteredRegularString` at `height - 45` instead of
    `drawKeyHints`. Different height, different colour, and it will not shrink
    to fit. Breaks rule 2.
+5. **`TutorialScreen.java:178`** — `s skip to stage 1, esc menu`. Should end
+   in `esc back`. Breaks rule 3. A one-line fix.
 
 `GameScreen.java` is a shared file, so a pull request touching it needs 혁준 as
 a reviewer.
@@ -159,21 +186,13 @@ a reviewer.
 
 ## Open decisions
 
-These are not settled. Do not treat either answer as the rule until it is
-decided and written above.
+None right now. Both earlier ones were closed on 10 November and are written
+into the rules above; the reasoning is in [[Decision Log]].
 
-**1. How far does "green" reach?**
-#29 says green is for the title and the selected item only. Customize and Shop
-also use green for *on*, *active* and *unlocked* states — about a dozen places.
-That looks deliberate rather than drifted. Either we widen the rule to "green
-means selected, on, or available" or we treat those as violations. Widening
-looks right, but it should be said out loud.
-
-**2. `esc back` or `esc menu` on Tutorial?**
-Five screens say `esc back`. Tutorial says `esc menu` — the wording #84 used
-when it closed #81. Both are accurate: ESC returns to the main menu. `esc back`
-is more consistent and matches #29's "ESC goes back, everywhere". Changing it
-is a one-line fix.
+| Was open | Decided | Now in |
+|---|---|---|
+| How far does "green" reach? | Widened: green means selected, on, or available | Rule 5 |
+| `esc back` or `esc menu` on Tutorial? | `esc back` | Rule 3, Current state |
 
 ---
 
