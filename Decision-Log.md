@@ -316,3 +316,66 @@ is a separate follow-up; this document does not change the workflow.
 - [Release Notes destination](https://github.com/eoieiie/hello-world-invaders/wiki/Release-Notes)
 - [Workflow at the reviewed commit](https://github.com/eoieiie/hello-world-invaders/blob/0467dd34bfad4ef634857803e52dae1e90aa91cc/.github/workflows/release.yml)
 - [Existing rolling release](https://github.com/eoieiie/hello-world-invaders/releases/tag/latest)
+
+---
+
+## Screen rules: how far green reaches, and ESC on Tutorial
+
+- Author: Jaewon Park (screen-rules owner)
+- Date: 2026-11-10
+- Status: **Accepted**
+- Written into: [Screen Rules](https://github.com/eoieiie/hello-world-invaders/wiki/Screen-Rules), rules 3 and 5
+- Review date: 2026-11-24
+
+### Context
+
+Screen Rules carried two open decisions from the first half. Neither was a
+bug, but while they stayed open a reviewer could not say whether a screen
+broke the rules. PR #9 added `MenuScreen`, which draws the title and the
+footer for its subclasses, so the footer wording it defaults to and the colours
+around it should be settled before more screens move onto it.
+
+### Decision 1: green means selected, on, or available
+
+**Options considered**
+
+| Option | Benefit | Cost |
+|---|---|---|
+| Keep #29: green only for the title and the selected row | Narrowest rule, easiest to check | About a dozen places in Customize and Shop become violations; each needs a new colour for *on*/*active*/*unlocked* |
+| Widen: green for selected, on, or available | Matches what the screens already do on purpose | One more meaning to remember when reviewing |
+
+**Decision:** widen the rule. Green may mark the title, the selected row, and
+any state that is on, active or unlocked. Green must never mark something that
+is off, locked or unavailable.
+
+**Rationale:** the dozen uses in Customize and Shop are consistent with each
+other and read as deliberate, not as drift. They all mean "this is good / this
+is yours", the same meaning green already has for the selected row. Rewriting
+them would change two working screens to satisfy a rule that was never written
+with those states in mind.
+
+### Decision 2: Tutorial says `esc back`
+
+**Options considered**
+
+| Option | Benefit | Cost |
+|---|---|---|
+| Keep `esc menu` | Names the destination; the wording #84 chose when it closed #81 | The only menu screen that does not say `esc back`; needs an exception in rule 3 |
+| Change to `esc back` | Same as the other five screens and the `MenuScreen` default; matches #29 "ESC goes back, everywhere" | A one-line code change |
+
+**Decision:** Tutorial ends its footer with `esc back`. The footer becomes
+`s skip to stage 1, esc back`.
+
+**Rationale:** both wordings are accurate, so the deciding factor is
+consistency. The player learns one word for ESC on every screen, rule 3 needs
+no exception, and if Tutorial later moves onto `MenuScreen` the default
+already fits. The only remaining exception is Cash out, where ESC really does
+something different (ends the run).
+
+### Follow-up
+
+- `TutorialScreen.java:178`: change `esc menu` to `esc back` (Jira bug, one line).
+- No code change is needed for decision 1; Screen Rules rule 5 now describes the
+  existing screens.
+- At the review date, check whether any new screen used green for something
+  that is off or locked, and whether the wider rule caused review arguments.
