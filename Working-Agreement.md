@@ -259,20 +259,21 @@ Every sprint also has these exit criteria:
 - [ ] Planned vs actual hours for two weeks compared; weekly hours per person set again (**baseline fixed**)
 - [ ] First workload table per person published
 
-### Sprint 3 (Nov 17 to Nov 24): testing done properly
+### Sprint 3 (Nov 17 to Nov 24): features complete, testing done properly
+- [ ] Feature freeze on Tue Nov 24: planned stories merged, or moved out with a reason (schedule changed on Nov 10, see Decision Log)
 - [ ] Each of the eight developers wrote at least two unit tests; the technique is marked in the test record
 - [ ] Boundary values, equivalence partitioning and basis path each applied at least once to real code
 - [ ] At least one bug went through the whole flow: found, reproduced, fixed, regression test added
 - [ ] Workload redistribution decision recorded (or "not needed" with the reason)
 
-### Sprint 4 (Nov 24 to Dec 1): features complete, quality improved
-- [ ] Planned stories done; anything carried over has a reason
+### Sprint 4 (Nov 24 to Dec 1): bug fixes, quality improved, final release
+- [ ] Only bug fixes, tests and refactoring after the freeze
 - [ ] Second quality measurement; at least three of the most complex methods refactored, with tests added first
 - [ ] Automation evaluation complete; keep or drop decided for each check
+- [ ] Final version tag and release notes on Dec 1
 
-### Sprint 5 (Dec 1 to Dec 8): wrap up
-- [ ] Feature freeze on Friday Dec 4; only bug fixes after that
-- [ ] Final version tag and release notes
+### Sprint 5 (Dec 1 to Dec 8): small fixes and the presentation
+- [ ] Small fixes only
 - [ ] Final metrics (hours per person, review wait, CI failures, quality before and after)
 - [ ] Presentation and one rehearsal
 - [ ] Activity report material complete (Slack, KakaoTalk, Wiki, Jira report captures)
