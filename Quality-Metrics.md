@@ -4,7 +4,7 @@
 
 | Item | Value |
 |---|---|
-| Measurement Date | 2026-11-8 (KST) |
+| Measurement Date | 2026-11-10 (KST) |
 | Method-Level Cyclomatic Complexity Measurement | SonarQube Community|
 | Java Analyzer | SonarJava 8.46 (build 59609) |
 | Scanner | SonarScanner CLI 8.3.1.16491 |
