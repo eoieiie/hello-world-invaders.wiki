@@ -14,7 +14,7 @@ Numbers come from the GitHub Actions run history and the pull requests themselve
 | PR title | Checks the `type: subject` format | 9 | 1 | 1 | 0 | 6 s |
 | Review reminder | Pings reviewers after 6 h without a review | 18 | 0 | n/a | 0 | 9 s |
 | Release | Builds and publishes the jar on every merge | 4 | 0 (1 skipped) | n/a | 0 | 40 s |
-| Jira rule: PR merged → Done | Moves the Jira item when its PR merges | not checked | not checked | n/a | not checked | n/a |
+| Jira rule: PR merged → Done | Moves the Jira item when its PR merges | Confirmed working on Nov 12 (HW-82 moved to Done by "Automation for Jira" about 1 min after PR #15 merged). Monthly count not checked yet | 0 | n/a | 0 seen | about 1 min after merge |
 
 ## What the records show
 
@@ -23,6 +23,11 @@ Numbers come from the GitHub Actions run history and the pull requests themselve
 3. **Scheduled runs are not reliable on time.** The reminder is scheduled every hour but ran 18 times in 5 days. GitHub delays and skips scheduled jobs on low-activity repositories. This matters only if we start relying on it.
 4. **CI has not failed yet.** 9 runs, 9 passes. That does not prove it is useless: in the first half the smoke test caught a game that compiled but would not start. It means we have no second-half evidence yet either way.
 5. **Unit tests are not yet a required check.** The job exists only on PR #6. After PR #6 merges, `Unit tests` is added to the required checks on main.
+
+## Update, Nov 12
+
+- Gradle cache (PR #15, merged Nov 12): a re-run of Unit tests on the PR restored the cache (about 135 MB) and skipped the Gradle download; the job took 24 s instead of 31 s. Main's first run after the merge downloaded Gradle once and saved its own cache, which every PR can now restore. Tracked as experiment E2.
+- The Jira rule was checked for the first time: it moved HW-82 to Done when PR #15 merged.
 
 ## Update, Nov 10
 
