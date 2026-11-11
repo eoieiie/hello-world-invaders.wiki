@@ -21,16 +21,17 @@ Owner: Byeongjoo. Every process change we make gets a card here: the problem, th
 - **We expect:** no CI failures caused by downloads.
 - **Measure:** Unit tests failures caused by a download, per week; job time with and without the cache.
 - **Before:** one run on main failed after three attempts (Nov 9).
+- **First check (Nov 12):** a re-run on PR #15 restored the cache and skipped the download (Unit tests 31 s to 24 s). Main saved its own cache on its first run after the merge.
 - **Result:** (Dec 1)
 - **Decision:** (Dec 1)
 
 ## E3. Logging actual hours at planning (proposed, to agree on Nov 17)
 
-- **Problem:** the workload table needs actual hours, but Sprint 1 closed with 10 of 36 Done items without hours, even after a reminder by name.
+- **Problem:** the workload table needs actual hours, but Sprint 1 closed with 9 of 35 Done items without hours, even after a reminder by name. (HW-73 was closed as a duplicate of HW-65, so it is not counted.)
 - **Change:** at Tuesday planning, before the sprint is closed, everyone logs hours on their Done items in class. Two minutes.
 - **We expect:** almost every Done item has hours, without chasing.
 - **Measure:** share of Done items with actual hours, per sprint.
-- **Before:** Sprint 1, 26 of 36 (72%).
+- **Before:** Sprint 1, 26 of 35 (74%) at sprint close.
 - **Result:** (Sprint 2 and 3)
 - **Decision:** (Dec 1)
 
