@@ -321,7 +321,7 @@ is a separate follow-up; this document does not change the workflow.
 
 ## Screen rules: how far green reaches, and ESC on Tutorial
 
-- Author: Jaewon Park (screen-rules owner)
+- Author: Jaeone Park (screen-rules owner)
 - Date: 2026-11-10
 - Status: **Accepted**
 - Written into: [Screen Rules](https://github.com/eoieiie/hello-world-invaders/wiki/Screen-Rules), rules 3 and 5
@@ -404,3 +404,44 @@ The plan froze features on Fri Dec 4, four days before the presentation. Exams i
 
 ### Review
 At Sprint 4 planning on Nov 24: how many planned stories were merged by the freeze, and what was dropped and why.
+
+---
+
+## Main menu title: amber instead of green
+
+Date: 2026-11-11
+
+Related issue: HW-62
+
+Status: Accepted (Jaeone and Hyeokjun; Yongtae implements)
+
+### Context
+Yongtae proposed three title mockups for the main menu — cyan, violet and
+amber — and asked which to implement. Rule 5 of the Screen Rules says a screen
+title is green, decided on 10 November as part of "green means selected, on,
+or available". The page did not cover the main menu title at all.
+
+### Decision
+The main menu title is amber. Every other screen title stays green.
+
+### Why
+Green already carries meaning on these screens: the selected row, and anything
+on, active or unlocked. The main menu is the only screen where a title sits
+directly above a selected row, so a green title competes with `> PLAY <`. Cyan
+was rejected for being close enough to green to read as the same signal.
+
+The change is confined to `DrawManager.drawTitle`, which only `TitleScreen`
+calls. The other seven screens use `drawScreenTitle` and are untouched.
+
+### Trade-offs
+- One title no longer matches the rest, which looks like drift unless the
+  reason is written down. That is why this entry exists and why Rule 5 now
+  states the exception.
+- Yongtae was leaning towards cyan. Two of three preferred amber and he said he
+  would implement whichever we settled on. The decision is one line in each
+  document and can be reversed cheaply if he disagrees.
+
+### Review
+If another screen ever puts a title directly above a selected row, revisit
+whether this is a main-menu exception or a general rule about titles next to
+selections.
