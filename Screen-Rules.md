@@ -43,6 +43,8 @@ drawManager.drawScreenTitle(this, MenuItem.HIGH_SCORES.getTitle());
 - If it has no `MenuItem` (Tutorial, Cash out), pass a literal in **sentence
   case**: `"Tutorial"`, not `"TUTORIAL"`.
 - Gameplay screens have no title.
+- The main menu is the exception: its title is drawn by `drawTitle`, not
+  `drawScreenTitle`. See rule 5.
 
 **If your screen extends `MenuScreen`, this rule is kept for you.** Since
 PR #9, `MenuScreen` calls `drawScreenTitle` with whatever your `getTitle()`
@@ -84,6 +86,11 @@ extend `MenuScreen`.
   something else only when ESC does not go back — Cash out ends the run, so it
   says `esc cash out and end run`.
 
+The game font has only upper-case glyphs, so the case rule is about the source,
+not about what the player sees. Two screens can look identical and still
+disagree in the code — which is part of why the separator was lost three times
+without anyone noticing.
+
 Examples that follow the rule:
 
 ```
@@ -101,12 +108,13 @@ w+s/arrows move, space select, esc exit
 
 ### 5. Colours
 
-Three colours are decided for you by the shared helpers. Do not set them by
+The colours below are decided for you by the shared helpers. Do not set them by
 hand:
 
 | What | Colour | Set by |
 |---|---|---|
 | Screen title | green | `drawScreenTitle` |
+| Main menu title | amber | `drawTitle` |
 | Selected row | green, larger font, between `> <` | `drawMenuRow` |
 | Normal row | white | `drawMenuRow` |
 | Disabled row | dark grey | `drawMenuRow` |
@@ -116,6 +124,14 @@ hand:
 row, a screen may use green for a state that is *on*, *active* or *unlocked* —
 as Customize and Shop already do. Green must never mark something that is
 off, locked or unavailable. (Decided 10 November, see [[Decision Log]].)
+
+**The main menu title is the one title that is not green.** It is drawn by
+`drawTitle`, which only `TitleScreen` calls, so it is the only title this
+affects. The reason is the rule above: green already means *selected, on or
+available* on these screens, and a green title competes with `> PLAY <` right
+below it. Do not change it back to green to "match the other screens" — the
+other screens have no selected row next to their title. (Decided 11 November,
+see [[Decision Log]].)
 
 ### 6. Rows go through `drawMenuRow`
 
@@ -135,6 +151,7 @@ close.
 | Rule | Code |
 |---|---|
 | Title placement and colour | `DrawManager.drawScreenTitle` |
+| Main menu title | `DrawManager.drawTitle` |
 | Footer placement, colour, auto-shrink | `DrawManager.drawKeyHints` |
 | Row colours, selected markers, disabled state | `DrawManager.drawMenuRow` |
 | Screen titles | `MenuItem.getTitle()` |
@@ -146,38 +163,37 @@ How the screens fit together is in [[Setup]].
 
 ## Current state
 
-Checked against `main` on 5 November. High scores and Tutorial rows updated
-10 November.
+Checked against `main` on 11 November.
 
 | Screen | Title | Footer | Follows the rules |
 |---|---|---|---|
-| Title | — | `w+s/arrows move, space select, esc exit` / `arrows to choose, space ok, esc cancel` | Yes |
+| Title | `"Invaders"`, amber, via `drawTitle` | `w+s/arrows move, space select, esc exit` / `arrows to choose, space ok, esc cancel` | Yes |
 | High scores | `MenuItem.HIGH_SCORES` | `esc back` (`MenuScreen` default) | Yes — extends `MenuScreen` since PR #9 |
 | Settings | `MenuItem.SETTINGS` | `drag volume, arrows adjust, esc back` | Yes |
 | Achievements | `MenuItem.ACHIEVEMENTS` | `left right page, up down move, esc back` | Yes |
 | Customize | `MenuItem.SHIP_SELECT` | `up/down row, left/right change, esc back` | Yes |
-| Tutorial | `"Tutorial"` | `s skip to stage 1, esc menu` | **No** — should say `esc back` |
+| Tutorial | `"Tutorial"` | `s skip to stage 1, esc menu` | **No** — fix open in PR #16 |
 | Cash out | `"Level N ..."` | `esc cash out and end run` | Second hint breaks rule 2 |
 | Shop | `MenuItem.SHOP` | `arrows/click select \| C coins \| V diamonds \| esc back` | **No** |
 | Game | — | `P to pause` / `w+s / arrows to move, space to select, P to resume` | **No** |
 
 ### What is wrong right now
 
-1. **`ShopScreen.java:500`** — arrows/click select | C coins | V diamonds |
-   esc back`. Pipe separators and upper-case `C` and `V. Breaks rule 3.
-   This is the same separator that was fixed and lost three times.
-2. **`GameScreen.java:987`** — `P to pause`. Upper-case `P`, and <key> to
-   <action> phrasing. Breaks rule 3.
-3. **`GameScreen.java:971`** — w+s / arrows to move, space to select, P to
-   resume`. Upper-case `P`, `to move` / `to select phrasing, and spaces around
-   the slash. The title screen says `w+s/arrows move, space select` for the
-   same keys. Breaks rule 3.
+1. **`ShopScreen.java:500`** — `arrows/click select | C coins | V diamonds | esc back`.
+   Pipe separators and upper-case `C` and `V`. Breaks rule 3. This is the same
+   separator that was fixed and lost three times.
+2. **`GameScreen.java:987`** — `P to pause`. Upper-case `P`, and
+   `<key> to <action>` phrasing. Breaks rule 3.
+3. **`GameScreen.java:971`** — `w+s / arrows to move, space to select, P to resume`.
+   Upper-case `P`, `to move` / `to select` phrasing, and spaces around the
+   slash. The title screen says `w+s/arrows move, space select` for the same
+   keys. Breaks rule 3.
 4. **`CashOutScreen.java:139`** — a second hint, `space risk it on level N`,
    drawn with `drawCenteredRegularString` at `height - 45` instead of
    `drawKeyHints`. Different height, different colour, and it will not shrink
    to fit. Breaks rule 2.
-5. **`TutorialScreen.java:178`** — `s skip to stage 1, esc menu`. Should end
-   in `esc back`. Breaks rule 3. A one-line fix.
+5. **`TutorialScreen.java:178`** — `s skip to stage 1, esc menu`. Should end in
+   `esc back`. Breaks rule 3. Fix open in PR #16.
 
 `GameScreen.java` is a shared file, so a pull request touching it needs 혁준 as
 a reviewer.
@@ -186,13 +202,14 @@ a reviewer.
 
 ## Open decisions
 
-None right now. Both earlier ones were closed on 10 November and are written
-into the rules above; the reasoning is in [[Decision Log]].
+None right now. The earlier ones were closed on 10 and 11 November and are
+written into the rules above; the reasoning is in [[Decision Log]].
 
 | Was open | Decided | Now in |
 |---|---|---|
 | How far does "green" reach? | Widened: green means selected, on, or available | Rule 5 |
 | `esc back` or `esc menu` on Tutorial? | `esc back` | Rule 3, Current state |
+| What colour is the main menu title? | Amber, the one title that is not green | Rule 5 |
 
 ---
 
@@ -203,10 +220,10 @@ into the rules above; the reasoning is in [[Decision Log]].
 2. The screen-rules owner reads screen pull requests against this page. If a
    change breaks a rule, it gets a review comment; if it is already merged, it
    gets a Jira bug.
-3. **Gap:** `CODEOWNERS` currently covers only `/.github/` and `/tests/`, so
-   screen pull requests are not routed to the screen-rules owner
-   automatically. PR #4 merged without that check. Adding the screen files to
-   `CODEOWNERS` would close this.
+3. Since PR #7 (9 November), `CODEOWNERS` routes `src/screen/` to the
+   screen-rules owner and the shared files to the tech lead, so screen pull
+   requests arrive without anyone having to remember. Before that they did not:
+   PR #4 and PR #9 both merged without the check.
 
 If you are about to depart from this page, say so in `#team9-main-menu` first.
 Changing the rule is fine. Changing it silently in one screen is what cost us
