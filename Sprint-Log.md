@@ -1,5 +1,26 @@
 # Sprint Log
 
+## 2026-11-10 (Tue) — Sprint 2 scope and release schedule
+
+Decided:
+- Run Sprint 2 from November 10 to November 17. Every developer merges one small, tested change, and the pause-menu bugs are fixed.
+- Set feature freeze for November 24. After that, allow only bug fixes and tests so exam weeks can focus on small fixes. Schedule the final release for December 1 and the presentation for December 8.
+- Keep the workload at approximately six hours per person per week. Reduce scope rather than increase working hours.
+- Assign development work as follows:
+
+| Member | Jira item | Work |
+| --- | --- | --- |
+| Junwoo | HW-39 | Fix the SFX preview issue in Settings. |
+| Hyeokjun | HW-66, HW-68 | Prevent held Space input from immediately dismissing the pause menu; prevent boost duration from expiring while paused. |
+| Yongtae | HW-62 | Improve the visual appearance of the main menu title. |
+| Myeongho | HW-70 | Add a boss practice stage. |
+| Jaeone | HW-65, HW-71 | Align GameScreen key hints with the screen rules; remove the duplicate Cash out screen hint drawn outside `drawKeyHints`. |
+| Taehyun | HW-79, HW-60 | Add `parseHighScores` tests and recovery for a missing name line; fix the black screen after quitting from the pause menu. |
+| Junhyeok | HW-64 | Add a filter to show locked achievements. |
+| Changyong | HW-69 | Add varied enemy attacks. |
+
+- Complete Hyeokjun's pause-bug fixes first because they affect shared files.
+
 ## 2026-11-03 (Tue) — Second-half workflow and responsibilities
 
 Decided:
