@@ -16,6 +16,12 @@
   The existing main-based tests are compiled but not executed
   by the Gradle test task.
 
+## Test summary
+
+| Test | Jira key | Technique | Expected result | Result | Run date |
+|---|---|---|---|---|---|
+| ScoreTest.sortsScoresInDescendingOrder | HW-23 | Functional testing — descending-order sorting | Scores 100, 500, and 300 are sorted as 500, 300, and 100 | Passed locally | 2026-11-12 |
+
 ### Evidence
 - PR: https://github.com/eoieiie/hello-world-invaders/pull/6
 - CI: https://github.com/eoieiie/hello-world-invaders/actions/runs/42210163663
