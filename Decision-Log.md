@@ -208,6 +208,130 @@ We will clarify which complexity metric to use for the “methods with complexit
 
 After two weeks of use, we will review the setup usefulness of findings, and limitations of the selected plan to determine whether SonarQube Cloud continues to meet our team's needs.
 
+## Static Analysis Tool Change: SonarQube Cloud → PMD
+
+- Date: 2026-11-14
+- Related issue: HW-45
+- Status: Decision to adopt PMD
+
+### Background
+
+We initially selected SonarQube Cloud to visualize code quality metrics and track changes across sprints.
+
+However, during implementation, the rule and quality profile configuration restrictions in our current free plan made it difficult to configure the method-level complexity measurement approach required by our project.
+
+Our project needs to measure not only overall complexity but also the cyclomatic complexity of individual regular methods, recording the counts and percentages of methods with complexity ≤ 10 and > 10. We also need to distinguish cyclomatic complexity from cognitive complexity.
+
+SonarQube Cloud does support complexity analysis. However, our current free plan restricts the custom quality profile features needed to activate specific rules or adjust their thresholds, limiting our ability to collect complexity scores for all applicable methods in the desired way.
+
+We therefore considered SonarQube Community Build and PMD as alternatives that could support our requirements without an additional subscription cost.
+
+### Alternatives Considered
+
+#### SonarQube Community Build
+
+In our local environment, we were able to configure a custom quality profile and rule threshold to measure method-level cyclomatic complexity. We used the S1541 rule with its threshold set to 0 and extracted the analysis results to produce our existing quality metrics.
+
+However, continuous analysis through GitHub Actions would require running a SonarQube server and configuring connectivity and authentication so that the workflow runner could access it.
+
+GitHub Actions integration is supported, but we determined that server operation and initial integration would require additional setup time and maintenance in our current team environment.
+
+#### PMD
+
+PMD can run as part of the project's build or CI workflow without a separate, continuously running analysis server.
+
+Analysis rules and thresholds can be maintained in the repository. This makes PMD suitable for introducing cyclomatic complexity checks first and gradually expanding the analysis scope.
+
+However, replacing SonarQube's centralized dashboard requires a separate approach for storing analysis reports and aggregating metrics across sprints.
+
+### Decision
+
+We will use PMD for future automated static analysis.
+
+Initially, we will introduce cyclomatic complexity analysis for regular methods. We will aim for a complexity of 10 or less and review methods exceeding 10.
+
+After validating the configuration and analysis results, we will gradually introduce rules covering naming, coding style, potential defects, design, readability, and documentation, following Code Quality Review Checklist v2.
+
+Duplicate code detection will be introduced separately using PMD's CPD. Cognitive complexity will be managed as a separate metric after confirming the applicable rules and aggregation method, rather than being combined with cyclomatic complexity.
+
+### Rationale
+
+- Avoid the custom rule configuration restrictions of our current Cloud plan.
+- Run analysis without operating a separate, continuously running SonarQube server.
+- Maintain rules and thresholds in the repository.
+- Support analysis execution and report storage through GitHub Actions.
+- Start with cyclomatic complexity and gradually introduce additional validated rules.
+
+This change is based on our project requirements and the team's setup and maintenance capacity, rather than a lack of analysis capabilities in SonarQube Community Build.
+
+### Validation Results
+
+**This validation was not performed directly in the team repository, `eoieiie/hello-world-invaders`.** We set up a `spaceInvaders` folder in a separate personal repository and verified the complexity analysis and GitHub Actions checks through a PR containing HW-70-related code changes.
+
+The results and screenshots below are from validation performed in the personal repository. After applying the configuration to the team repository, we will verify that the same rules and workflow operate as expected.
+
+We confirmed that the `Method Complexity / complexity (pull_request)` check ran on the PR and displayed the complexity of changed methods together with their pass/fail results against a threshold of 10.
+
+The analysis scope shown in this validation covers **implemented methods containing changed lines in the PR**, including code deletions within methods. Therefore, the results below do not represent a complete analysis of all methods in the project.
+
+| Validation Item | Observed Result |
+|---|---|
+| PR Check Execution | Confirmed that the `Method Complexity / complexity (pull_request)` check started on the PR. |
+| Analysis Scope Display | Confirmed that the report identified its scope as implemented methods containing changed lines in the PR. |
+| Method-Level Results | Confirmed that file paths, line numbers, method names, complexity values, and pass/fail results were displayed. |
+| Results Within the Threshold | Methods with complexity ≤ 10 were marked as passed (✅). |
+| Results Exceeding the Threshold | `Core.main(String)`, with a complexity of 19, was marked as failed (❌). |
+| Final Check Status | The GitHub check was marked as failed in the run containing a method that exceeded the threshold. |
+
+These results provided examples of both passing and failing classifications against the threshold.
+
+#### Applied Rules and Configuration
+
+- **PMD Version:** 6.55.0
+- **Validation Environment:** A PR containing HW-70-related changes to SpaceInvaders code copied into a personal repository.
+- **Analysis Scope:** Implemented regular methods containing changed lines in the PR.
+- **Pass/Fail Criterion:** The complexity check fails if an analyzed method has a cyclomatic complexity greater than 10.
+
+<!-- Insert a screenshot of the rule configuration below. -->
+
+#### 1. Starting the Analysis Check on a PR
+
+We confirmed that the `Method Complexity / complexity (pull_request)` check appeared as in progress on the PR page.
+
+This confirmed that the GitHub Actions check for complexity analysis had started for the PR.
+
+<img width="933" height="162" alt="Method Complexity check in progress on the PR" src="https://github.com/user-attachments/assets/b6466a48-685d-4786-ad43-278cf9b008d6" />
+
+#### 2. Method-Level Complexity Results
+
+The analysis results displayed the file location, method name, complexity value, and pass/fail result for each analyzed method.
+
+Of the 11 methods shown in the screenshot, 10 passed with complexity ≤ 10, while `Core.main(String)` exceeded the threshold with a complexity of 19.
+
+<img width="890" height="740" alt="Method-level complexity results showing ten passing methods and one failing method" src="https://github.com/user-attachments/assets/a4897aec-b191-43da-ad90-161c937b7bde" />
+
+These results demonstrated that reviewers could inspect the complexity of changed methods and identify methods exceeding the threshold for improvement.
+
+#### 3. Failed Check When the Threshold Is Exceeded
+
+We confirmed that the final PR status showed the `Method Complexity / complexity (pull_request)` check as failed. The displayed execution time was 14 seconds.
+
+The method-level results showed that `Core.main(String)` exceeded the threshold, and the final check also displayed a failed status. This demonstrated that threshold violations could be identified during PR review.
+
+<img width="932" height="327" alt="Method Complexity check marked as failed after 14 seconds" src="https://github.com/user-attachments/assets/095a239c-7688-4851-8123-8791a87d8d3c" />
+
+### Follow-up
+
+The current PR check is used to inspect the complexity of changed methods. For methods exceeding the threshold, we will consider simplifying branches or separating responsibilities. If immediate improvement is impractical, we will document the reason and follow-up tasks.
+
+Sprint-wide quality metrics will be managed separately from PR check results. Calculating the percentages of all regular methods with complexity ≤ 10 and > 10 requires a separate analysis of the entire production source code, rather than only changed methods.
+
+Existing SonarQube analysis results will be preserved as records of previous sprints. SonarQube and PMD may differ in their complexity calculation methods and analysis scope, so differences in metrics before and after the tool change will not automatically be interpreted as improvements or declines in code quality.
+
+The full-project PMD analysis results will be recorded as a new baseline. Subsequent sprint comparisons will use consistent tool versions, rule configurations, and analysis scope.
+
+After further validating the initial cyclomatic complexity configuration and results, we will gradually introduce the remaining rules according to Code Quality Review Checklist v2.
+
 ---
 
 ## Release conventions
