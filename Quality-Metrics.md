@@ -82,3 +82,46 @@ For detailed results, see `methods-above-10.csv`.
 
 [methods-above-10.csv](https://github.com/user-attachments/files/34631441/methods-above-10.csv)
 
+## Sprint 2 Results
+
+Measurement Date: **2026-11-14**  
+Analyzed Commit: `2528e04`
+
+| Metric | Result |
+|---|---:|
+| Total SonarQube Community Quality Issues | 471 |
+| Lines of Production Code | 13,163 |
+| Total Cyclomatic Complexity | 3,137 |
+| Code Duplication Rate (Community) | 0.6% |
+| Total Number of Regular Methods Analyzed | 986 |
+| Regular Methods with Cyclomatic Complexity ≤ 10 | **949** |
+| Regular Methods with Cyclomatic Complexity > 10 | **37** |
+| Regular Methods Not Matched to the Source Inventory | 0 |
+
+The regular method count includes explicitly declared methods with bodies.
+
+### Changed Files and Complexity
+
+**Five existing production Java files were modified and one new file was added**, increasing the total production source file count from **82 to 83**.
+
+The complexity values below represent the **sum of regular-method cyclomatic complexity within each file**, excluding constructors.
+
+| File | Change Type | Previous Complexity | Current Complexity |
+|---|---|---:|---:|
+| `src/engine/DrawManager.java` | Modified | 183 | 194 |
+| `src/item/ItemSystem.java` | Modified | 113 | 115 |
+| `src/screen/AchievementsScreen.java` | Modified | 33 | 47 |
+| `src/screen/GameScreen.java` | Modified | 209 | 209 |
+| `src/screen/TutorialScreen.java` | Modified | 42 | 42 |
+| `src/screen/KeyReleaseGate.java` | Added | — | 3 |
+
+### Changes in Overall Method Complexity Distribution
+
+The comparison uses the same SonarQube Community method-level complexity measurement settings as the baseline.
+
+| Category | Baseline | Sprint 2 |
+|---|---:|---:|
+| Cyclomatic Complexity ≤ 10 | 940 / 977 methods (**96.21%**) | 949 / 986 methods (**96.25%**) |
+| Cyclomatic Complexity > 10 | 37 / 977 methods (**3.79%**) | 37 / 986 methods (**3.75%**) |
+
+The number of methods with cyclomatic complexity greater than 10 remained unchanged at **37**. The proportion of methods with complexity ≤ 10 increased slightly due to a net increase in lower-complexity methods.
