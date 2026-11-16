@@ -10,8 +10,8 @@
 | Yongtae Kim | Reviewed PR #15; implemented the Amber title design (HW-62); added report-only JaCoCo coverage reporting and CI artifact uploads (HW-90, PR #18); reported all 13 JUnit tests passing locally. | - | Implemented the title redesign and coverage reporting; review follow-up, artifact verification, and merges remained next steps. |
 | Myeongho Song | Changed the static analysis tool (HW-95); measured Sprint 2 code quality metrics (HW-94). | - | Updated the analysis approach and recorded quality measurements; PMD testing and repository integration remained next steps. |
 | Jaeone Park | Had the Tutorial “esc back” footer merged (HW-89, PR #16); recorded the green-range and Amber main-menu-title decisions in the Decision Log; reviewed PR #17 and requested sentence-case title wording. | - | Resolved screen-rule decisions and reviewed title consistency. |
-| Taehyun Bak | | | |
-| Junhyeok Han | | | |
+| Taehyun Bak | - | - | - |
+| Junhyeok Han | - | - | - |
 | Changyong Woo | Backed up KakaoTalk and Slack chat logs (HW-91); updated the Sprint Log (HW-92); reminded members to submit weekly updates. | - | Maintained team records and coordinated weekly reporting. |
 
 ## Week of 2026-11-03 — Sprint 1
