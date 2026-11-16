@@ -2,6 +2,69 @@
 
 Owner: Byeongjoo. Updated every Monday by 23:00. Numbers come from Jira (estimates and logged hours) and GitHub (pull requests and Actions runs). Anything not recorded says so.
 
+## Sprint 2 (Nov 10 to Nov 17), read on Nov 16, 10:30 KST
+
+### Pull requests opened in Sprint 2
+
+| PR | Author | First review after | Merged after | Changed lines |
+|---|---|---|---|---|
+| #15 | Byeongjoo | 0.1 h | 27.5 h | 9 |
+| #16 | Jaeone | 17.5 h | 17.5 h | 2 |
+| #17 | Yongtae | 7.0 h | 7.1 h | 151 |
+| #18 | Yongtae | 57.6 h | 77.6 h | 25 |
+| #21 | Hyeokjun | 0.4 h | 0.5 h | 86 |
+| #22 | Hyeokjun | 0.5 h | 0.9 h | 93 |
+| #23 | Junhyeok | 0.1 h | 0.2 h | 159 |
+| #24 | Jaeone | 18.2 h | 18.2 h | 4 |
+| #25 | Jaeone | 7.3 h | 28.5 h | 5 |
+| #26 | Byeongjoo | 0.9 h | open | 6 |
+| #27 | Changyong | 0.1 h | open | 370 |
+| #28 | Taehyun | 6.2 h | 6.2 h | 75 |
+| #29 | Junwoo | 6.0 h | open | 95 |
+| #30 | Taehyun | 10.1 h | open | 32 |
+
+- 10 PRs merged, 4 open. Two (#19, #20) were closed and replaced by #21 and #22 within 15 minutes.
+- Developers with a merged or open code PR this sprint: 7 of 8. Myeongho has none yet (HW-70 is in progress).
+- First review: median 6.1 h (Sprint 1: about 2 h), longest 57.6 h.
+- **Missed the 24-hour rule once: #18 waited 57.6 h for its first review. The requested reviewer was Byeongjoo.** Changyong reviewed it first. Review wait went up as PRs moved from two or three people to all eight.
+- PR size: median 54 changed lines; one PR over 300 (#27, 370 lines, most of it tests).
+
+### CI (Nov 10 to Nov 16)
+
+| Workflow | Runs | Failed |
+|---|---|---|
+| CI (build, smoke, unit tests) | 29 | 0 |
+| PR title | 48 | 0 |
+| Release | 8 | 0 |
+| Review reminder | 15 | 0 |
+
+No CI failures this sprint, including no download failures since the Gradle cache (E2).
+
+### Hours
+
+| Person | Sprint 1 estimate | Sprint 1 logged | Sprint 2 estimate | Sprint 2 logged so far |
+|---|---|---|---|---|
+| Byeongjoo | 6.0 h | 5.0 h | 6.0 h | 3.8 h |
+| Junwoo | 5.5 h | 3.4 h | 1.0 h | 0.4 h |
+| Hyeokjun | 6.0 h | 5.3 h | 2.0 h | 2.0 h |
+| Yongtae | 5.0 h | 4.0 h | 5.0 h | 3.5 h |
+| Myeongho | 5.0 h | 0.0 h | 2.0 h | 3.0 h |
+| Jaeone | 6.0 h | 4.3 h | 5.0 h | 3.7 h |
+| Taehyun | 7.5 h | 5.2 h | 4.5 h | 1.2 h |
+| Junhyeok | 5.5 h | 4.5 h | 2.0 h | 0.0 h |
+| Changyong | 4.0 h | 0.0 h | 5.0 h | 0.0 h |
+
+- Sprint 1 Done items still without hours: HW-29, HW-30, HW-31 (Changyong), HW-43, HW-44 (Myeongho). 30 of 35 now have hours (86%, up from 74% at sprint close).
+
+### Baseline proposal for Sprint 3 planning (Nov 17)
+
+1. **Estimates run high.** For the seven people with Sprint 1 hours, logged time was 76% of the estimate (31.7 h of 41.5 h).
+2. **Sprint 2 was planned light.** Most people planned 2 to 5 h, below the 6 h agreement, because items were small bug fixes.
+3. **Proposal:** keep 6 h per person per week, and at planning each person pulls items until their estimates add up to about 6 h. Re-check after Sprint 3 with three sprints of data, since two people have no logged hours yet.
+4. Nobody is over 7.5 h, so no redistribution is needed now.
+
+---
+
 ## Sprint 1 (Nov 3 to Nov 10), read on Nov 9, 15:45 KST
 
 ### Hours per person (Sprint 1 items)
