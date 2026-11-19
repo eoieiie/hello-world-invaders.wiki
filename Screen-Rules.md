@@ -144,6 +144,52 @@ A screen that draws its own selected-row styling will drift the moment the
 shared style changes. That is what issue #57 was, and it took #77 and #79 to
 close.
 
+### 7. Motion
+
+Animation is new here, so these are rules for what we write from now on, not a
+verdict on what already exists. Existing effects keep their timings.
+
+#### Durations
+
+Four steps. Every one is a value already in the game — pick the nearest rather
+than inventing one.
+
+| Step | Duration | Use it for | Already used by |
+|---|---|---|---|
+| Instant | 100 ms | A hit registering, a blink | `HitFlash`, `RespawnBlink` |
+| Quick | 200 ms | A row highlighting, a key responding | Menu selection on four screens |
+| Normal | 300 ms | Screen fades, counters, panels | `RunSummaryCounters` |
+| Slow | 600 ms | Emphasis that should land | `DamageDimEffect` |
+
+Anything above 1 second is a cutscene, not a transition. It needs a skip key,
+and that key goes in the footer under rule 3.
+
+#### Easing
+
+There is no easing in the codebase today — every effect is linear,
+`(now - start) / duration`. New motion uses one of three curves, from a single
+shared `Easing` class so nobody writes their own.
+
+| Curve | Use it for |
+|---|---|
+| `linear` | Continuous, unending motion: the starfield, meteors |
+| `easeOut` | Anything arriving: a fade in, a row becoming selected |
+| `easeInOut` | Anything travelling between two resting states: a screen fade |
+
+Nothing starts and stops abruptly except deliberate impact — a hit, a shake.
+
+#### Colours
+
+Rule 5 decides the colours. Motion does not get to add any.
+
+- A transition changes **alpha**, never hue. Fading green out is green at a
+  lower alpha, not green turning grey.
+- Fades to and from black use `Color.BLACK`, already `DamageDimEffect`'s
+  default.
+- Alpha goes through `AlphaComposite.SRC_OVER`, the way `DrawManager` and
+  `MeteorManager` already do it. Restore the composite afterwards, or
+  everything drawn later inherits it.
+
 ---
 
 ## Where the rules live in code
@@ -156,6 +202,7 @@ close.
 | Row colours, selected markers, disabled state | `DrawManager.drawMenuRow` |
 | Screen titles | `MenuItem.getTitle()` |
 | Title, one footer and ESC back for menu screens | `MenuScreen` (since PR #9) |
+| Motion durations and curves | `Easing` — not written yet, see rule 7 |
 
 How the screens fit together is in [[Setup]].
 
@@ -163,37 +210,32 @@ How the screens fit together is in [[Setup]].
 
 ## Current state
 
-Checked against `main` on 11 November.
+Checked against `main` (`c54ba99`) on 19 November.
 
 | Screen | Title | Footer | Follows the rules |
 |---|---|---|---|
-| Title | `"Invaders"`, amber, via `drawTitle` | `w+s/arrows move, space select, esc exit` / `arrows to choose, space ok, esc cancel` | Yes |
+| Title | `"Invaders"`, amber, via `drawTitle` | `w+s/arrows move, space select, esc exit` / `arrows to choose, space ok, esc cancel` | **No** — the exit confirm hint |
 | High scores | `MenuItem.HIGH_SCORES` | `esc back` (`MenuScreen` default) | Yes — extends `MenuScreen` since PR #9 |
 | Settings | `MenuItem.SETTINGS` | `drag volume, arrows adjust, esc back` | Yes |
-| Achievements | `MenuItem.ACHIEVEMENTS` | `left right page, up down move, esc back` | Yes |
-| Customize | `MenuItem.SHIP_SELECT` | `up/down row, left/right change, esc back` | Yes |
-| Tutorial | `"Tutorial"` | `s skip to stage 1, esc menu` | **No** — fix open in PR #16 |
-| Cash out | `"Level N ..."` | `esc cash out and end run` | Second hint breaks rule 2 |
-| Shop | `MenuItem.SHOP` | `arrows/click select \| C coins \| V diamonds \| esc back` | **No** |
-| Game | — | `P to pause` / `w+s / arrows to move, space to select, P to resume` | **No** |
+| Achievements | `MenuItem.ACHIEVEMENTS` | `a/d page, w/s row, f all/locked, esc back` | Yes — reworded by PR #23 |
+| Customize | `MenuItem.SHIP_SELECT` | `up/down row, left/right browse, space on/off, esc back` / `up/down row, left/right change, esc back` | Yes — one footer, two variants by row |
+| Tutorial | `"Tutorial"` | `s skip to stage 1, esc back` | Yes — fixed by PR #16 |
+| Cash out | `"Level N ..."` | `space risk it, esc cash out and end run` | Yes — fixed by PR #25 |
+| Shop | `MenuItem.SHOP` | `arrows/click select, c coins, v diamonds, esc back` | Yes |
+| Game | — | `p pause` / `w+s/arrows move, space select, p resume` | Yes — fixed by PR #24 |
+
+Eight of the nine follow the rules. All five violations listed here on
+11 November are closed: Shop, both Game hints (PR #24), Cash out (PR #25) and
+Tutorial (PR #16).
 
 ### What is wrong right now
 
-1. **`ShopScreen.java:500`** — `arrows/click select | C coins | V diamonds | esc back`.
-   Pipe separators and upper-case `C` and `V`. Breaks rule 3. This is the same
-   separator that was fixed and lost three times.
-2. **`GameScreen.java:987`** — `P to pause`. Upper-case `P`, and
-   `<key> to <action>` phrasing. Breaks rule 3.
-3. **`GameScreen.java:971`** — `w+s / arrows to move, space to select, P to resume`.
-   Upper-case `P`, `to move` / `to select` phrasing, and spaces around the
-   slash. The title screen says `w+s/arrows move, space select` for the same
-   keys. Breaks rule 3.
-4. **`CashOutScreen.java:139`** — a second hint, `space risk it on level N`,
-   drawn with `drawCenteredRegularString` at `height - 45` instead of
-   `drawKeyHints`. Different height, different colour, and it will not shrink
-   to fit. Breaks rule 2.
-5. **`TutorialScreen.java:178`** — `s skip to stage 1, esc menu`. Should end in
-   `esc back`. Breaks rule 3. Fix open in PR #16.
+1. **`TitleScreen.java:250`** — the exit confirmation footer reads
+   `arrows to choose, space ok, esc cancel`. `arrows to choose` is
+   `<key> to <what it does>`, which rule 3 does not allow; the other two items
+   on the same line already follow it. Reachable by pressing ESC on the title
+   screen. This was missed by the 5 November audit, which recorded both of the
+   title screen's hint strings but marked the screen compliant.
 
 `GameScreen.java` is a shared file, so a pull request touching it needs 혁준 as
 a reviewer.
