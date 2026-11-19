@@ -569,3 +569,31 @@ calls. The other seven screens use `drawScreenTitle` and are untouched.
 If another screen ever puts a title directly above a selected row, revisit
 whether this is a main-menu exception or a general rule about titles next to
 selections.
+
+---
+
+## Motion rules: durations, easing and colours
+
+- Author: Jaeone Park (screen-rules owner)
+- Date: 2026-11-19
+- Written into: [[Screen Rules]], rule 7
+
+Sprint 3 is a polish sprint and eight people are writing animation at once, so
+timings had to be settled before the work rather than reconciled after it.
+
+The four duration steps (100 / 200 / 300 / 600 ms) are not new numbers. Each is
+already in the game or in an open PR: `HitFlash` and `RespawnBlink` at 100,
+menu selection at 200 on four screens, `RunSummaryCounters` at 300,
+`DamageDimEffect` at 600. Picking values already in use means no open PR has to
+change to comply — #32 and #33 both land on a step as written.
+
+Easing is genuinely new. There is none in the codebase; every effect computes
+`(now - start) / duration` and uses it raw. Three curves — linear, easeOut,
+easeInOut — from one shared `Easing` class, so nobody writes their own. Where
+that class lives is for the framework owner to decide; it is not written yet.
+
+Colours do not change. Rule 5 still decides them and motion only moves alpha.
+
+Recorded as rule 7 on [[Screen Rules]]. The current-state table was refreshed
+in the same edit: all five violations it had listed since 11 November are
+closed, and one new one is open — the title screen's exit confirmation hint.
