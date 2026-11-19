@@ -180,10 +180,15 @@ Nothing starts and stops abruptly except deliberate impact — a hit, a shake.
 
 #### Colours
 
-Rule 5 decides the colours. Motion does not get to add any.
+Rule 5 decides the colours. Motion does not invent new ones.
 
-- A transition changes **alpha**, never hue. Fading green out is green at a
+- **Transitions** change alpha, never hue. Fading green out is green at a
   lower alpha, not green turning grey.
+- **Impact is the exception.** A hit flash recolours the sprite flat for one
+  Instant step, because fading it instead reads as destruction — the opposite
+  of what a survivable hit should say. One flat colour, under 200 ms.
+  `HitFlash` uses `Color.WHITE`. (Added 19 November after PR #33; the original
+  wording was written for screen fades and did not fit impact effects.)
 - Fades to and from black use `Color.BLACK`, already `DamageDimEffect`'s
   default.
 - Alpha goes through `AlphaComposite.SRC_OVER`, the way `DrawManager` and
