@@ -166,9 +166,10 @@ and that key goes in the footer under rule 3.
 
 #### Easing
 
-There is no easing in the codebase today — every effect is linear,
-`(now - start) / duration`. New motion uses one of three curves, from a single
-shared `Easing` class so nobody writes their own.
+Almost everything is linear today — `(now - start) / duration` used raw. The
+one exception is `WarpIn`, which has a private cubic ease-out,
+`1 - (1 - t)^3`. New motion uses one of three curves, from a single shared
+`Easing` class so nobody writes their own.
 
 | Curve | Use it for |
 |---|---|
@@ -177,6 +178,12 @@ shared `Easing` class so nobody writes their own.
 | `easeInOut` | Anything travelling between two resting states: a screen fade |
 
 Nothing starts and stops abruptly except deliberate impact — a hit, a shake.
+
+`easeOut` is the same cubic `WarpIn` already uses, so `WarpIn` can move onto
+the shared class later without looking any different.
+
+(Corrected 20 November. This section first said there was no easing in the
+codebase at all — @Aninnom pointed out `WarpIn.ease`.)
 
 #### Colours
 
