@@ -587,10 +587,15 @@ menu selection at 200 on four screens, `RunSummaryCounters` at 300,
 `DamageDimEffect` at 600. Picking values already in use means no open PR has to
 change to comply — #32 and #33 both land on a step as written.
 
-Easing is genuinely new. There is none in the codebase; every effect computes
-`(now - start) / duration` and uses it raw. Three curves — linear, easeOut,
-easeInOut — from one shared `Easing` class, so nobody writes their own. Where
-that class lives is for the framework owner to decide; it is not written yet.
+Easing is close to new. Almost every effect computes `(now - start) / duration`
+and uses it raw; the exception is `WarpIn`, which already had a private cubic
+ease-out. Three curves — linear, easeOut, easeInOut — from one shared `Easing`
+class, so nobody writes their own, with easeOut matching WarpIn's curve so it
+can move across later without looking different.
+
+(Corrected 20 November. This entry and rule 7 both first said there was no
+easing anywhere, which was wrong — Hyeokjun found `WarpIn.ease`. Hyeokjun also
+settled where the class lives: in the screen-fade PR, #36.)
 
 Colours do not change. Rule 5 still decides them and motion only moves alpha.
 
