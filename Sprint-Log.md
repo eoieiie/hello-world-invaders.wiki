@@ -1,5 +1,24 @@
 # Sprint Log
 
+## 2026-11-17 (Tue) — Sprint 3 planning: gameplay pace and visual feedback
+
+Decided:
+
+- Focus Sprint 3 on polish. Keep each item under four hours and aim for at least two tests per developer. PRs are due Sunday, November 22 at 22:00. Feature freeze is Tuesday, November 24.
+- Follow the shared Motion section of `Screen Rules` for animation timing, easing, and colours. Add unit tests for timing logic and attach a short clip or screenshot to PRs with visible changes.
+- Each member plays one full run and proposes one small improvement. The assignments below include the ideas selected on November 19. The team chose faster early waves and deferred the proposed 2× game-speed option.
+
+| Owner | Sprint 3 work |
+| --- | --- |
+| Hyeokjun | Allow vertical ship movement within a band at the bottom of the screen and test both boundaries. |
+| Junhyeok | Build a run summary with counters that count up one at a time. Let players press Space to skip the game-over animation and reach the summary. |
+| Changyong | Replace the six-second countdown with a short “STAGE N” intro. Speed up early waves by adjusting the base speed from 60 to about 45 in Level 1 and from 50 to about 40 in Level 2. Reduce enemy counts in selected late levels. |
+| Taehyun | Add hit and explosion feedback with flashes and debris. If HW-101 and HW-103 leave room, automatically collect items still falling at level clear. |
+| Jaeone | Publish the motion rules first, then implement screen fades. Review Junhyeok’s run summary. |
+| Yongtae | Add visual feedback to the HUD when the score or remaining lives change. |
+| Myeongho | Address the outstanding review feedback and finish the boss mode PR (#31). |
+| Junwoo | Show the tutorial only on the first run. |
+
 ## 2026-11-10 (Tue) — Sprint 2 scope and release schedule
 
 Decided:
