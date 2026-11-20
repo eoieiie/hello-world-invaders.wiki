@@ -125,3 +125,57 @@ The comparison uses the same SonarQube Community method-level complexity measure
 | Cyclomatic Complexity > 10 | 37 / 977 methods (**3.79%**) | 37 / 986 methods (**3.75%**) |
 
 The number of methods with cyclomatic complexity greater than 10 remained unchanged at **37**. The proportion of methods with complexity ≤ 10 increased slightly due to a net increase in lower-complexity methods.
+
+## Sprint 3 Results
+
+Measurement Date: **2026-11-20**  
+Measurement Scope: After `2528e04` through `1138020` (inclusive)
+Measurement Tool: **PMD 6.55.0**  
+Rule: **CyclomaticComplexity**  
+Threshold: **Fail when complexity > 10**
+
+Unlike Sprint 2's project-wide SonarQube measurement, Sprint 3 focuses on methods changed in commits after the Sprint 2 baseline.
+
+Each commit was compared with its immediate parent. Only production methods containing added or modified lines, or internal deletions, were selected. Constructors and test methods were excluded.
+
+The reported complexity is the complexity of the entire selected method at that commit, not just the changed lines.
+
+| Metric | Result |
+|---|---:|
+| Commits inspected | 13 |
+| Commits containing eligible method changes | 10 |
+| Distinct methods added or modified | 38 |
+| Method-change measurements across commits | 47 |
+| Measurements with complexity ≤ 10 | 37 |
+| Measurements with complexity > 10 | 10 |
+| PMD processing / configuration errors | 0 |
+
+A method modified in multiple commits is measured once at each relevant commit. Therefore, the 47 measurements represent 38 distinct methods, not 47 distinct methods.
+
+### Changed Methods Exceeding the Threshold
+
+| PR | Commit | Method | Complexity |
+|---|---|---|---:|
+| #24 | `39e4997` | `GameScreen.draw()` | 22 |
+| #29 | `64bd0fd` | `SettingsScreen.updateMouseVolume(boolean)` | 12 |
+| #27 | `b5b2d99` | `DrawManager.drawEntity(Entity, int, int)` | 13 |
+| #30 | `ea1e276` | `Core.main(String)` | 19 |
+| #33 | `d44cfc6` | `DrawManager.drawEntity(Entity, int, int)` | 14 |
+| #33 | `d44cfc6` | `GameScreen.draw()` | 25 |
+| #33 | `d44cfc6` | `GameScreen.manageCollisions()` | 24 |
+| #31 | `1138020` | `Core.main(String)` | 24 |
+| #31 | `1138020` | `GameScreen.update()` | 45 |
+
+These 10 measurements correspond to 6 distinct methods. Exceeding the threshold does not mean the commit introduced all of the reported complexity; existing complexity within the changed method is included.
+
+### Interpretation and Comparison Limits
+
+Of the 47 method-change measurements, **37 (78.72%)** had complexity ≤ 10 and **10 (21.28%)** had complexity > 10.
+
+The pass/fail boundary was verified using methods measured by PMD at complexities 9, 10, and 11: 9 and 10 passed, while 11 failed.
+
+These percentages describe changed-method measurements across commits, not the complexity distribution of the entire project.
+
+Sprint 2 used SonarQube for project-wide analysis, while this measurement uses PMD for changed methods only. Although both reports group results as ≤ 10 and > 10, the tools and analysis scopes differ. The totals and percentages should therefore not be treated as a direct increase or decrease from Sprint 2.
+
+Project-wide quality issue counts, production code lines, and duplication rate were not measured in this run.
