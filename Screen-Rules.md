@@ -85,6 +85,12 @@ extend `MenuScreen`.
   returns to the main menu (decided 10 November, see [[Decision Log]]). Use
   something else only when ESC does not go back — Cash out ends the run, so it
   says `esc cash out and end run`.
+- **A transient status may take the footer's place while input is locked**, in
+  lower case and without a key: `preparing results`. `drawKeyHints` is always
+  grey, so colour can no longer say "not ready yet" the way a hand-drawn hint
+  used to, and the words have to carry it. Only while the screen genuinely
+  rejects input, and only one line — the key hints come back the moment input
+  opens. (Added 21 November, from PR #32.)
 
 The game font has only upper-case glyphs, so the case rule is about the source,
 not about what the player sees. Two screens can look identical and still
@@ -164,6 +170,18 @@ than inventing one.
 Anything above 1 second is a cutscene, not a transition. It needs a skip key,
 and that key goes in the footer under rule 3.
 
+**A screen's own animation does not get the clock to itself.** Since PR #36
+`Frame.setScreen` starts a 300 ms fade from black before `run()` returns, so
+anything a screen starts at the top of `run()` plays underneath it. Measured on
+the run summary: during the first row's whole 300 ms count-up the screen is
+50% black on average — 85% black at 100 ms, when the counter is already a third
+done — and the row reaches its final value at the millisecond the fade clears.
+Start a screen's own motion `ScreenTransition.DURATION_MILLIS` after `run()`
+begins, taken from the constant and not a literal 300. Then add that offset to
+your total before checking it against the one-second line above: the run
+summary's four 300 ms rows are 1.2 s already and 1.5 s with the offset, so it
+needs the skip key that clause asks for. (Added 21 November.)
+
 #### Easing
 
 Almost everything is linear today — `(now - start) / duration` used raw. The
@@ -174,10 +192,17 @@ one exception is `WarpIn`, which has a private cubic ease-out,
 | Curve | Use it for |
 |---|---|
 | `linear` | Continuous, unending motion: the starfield, meteors |
+| `linear` | Digit counters that are read rather than watched: the run summary rows |
 | `easeOut` | Anything arriving: a fade in, a row becoming selected |
 | `easeInOut` | Anything travelling between two resting states: a screen fade |
 
 Nothing starts and stops abruptly except deliberate impact — a hit, a shake.
+
+A counter is the second exception. Easing a number makes its last increments
+crawl, so it looks stuck just short of its target — worse than a clean stop,
+because the player is reading digits, not watching motion. Count digits
+linearly and let them land. (Added 21 November from PR #32, the same kind of
+carve-out as the impact clause above.)
 
 `easeOut` is the same cubic `WarpIn` already uses, so `WarpIn` can move onto
 the shared class later without looking any different.
@@ -214,7 +239,8 @@ Rule 5 decides the colours. Motion does not invent new ones.
 | Row colours, selected markers, disabled state | `DrawManager.drawMenuRow` |
 | Screen titles | `MenuItem.getTitle()` |
 | Title, one footer and ESC back for menu screens | `MenuScreen` (since PR #9) |
-| Motion durations and curves | `Easing` — not written yet, see rule 7 |
+| Motion durations and curves | `Easing` (since PR #36) |
+| Screen fade on every screen change | `ScreenTransition`, `Frame.setScreen` (since PR #36) |
 
 How the screens fit together is in [[Setup]].
 
@@ -222,11 +248,11 @@ How the screens fit together is in [[Setup]].
 
 ## Current state
 
-Checked against `main` (`c54ba99`) on 19 November.
+Checked against `main` (`b5925b9`) on 21 November.
 
 | Screen | Title | Footer | Follows the rules |
 |---|---|---|---|
-| Title | `"Invaders"`, amber, via `drawTitle` | `w+s/arrows move, space select, esc exit` / `arrows to choose, space ok, esc cancel` | **No** — the exit confirm hint |
+| Title | `"Invaders"`, amber, via `drawTitle` | `w+s/arrows move, space select, esc exit` / `arrows choose, space ok, esc cancel` | Yes — fixed by PR #34 |
 | High scores | `MenuItem.HIGH_SCORES` | `esc back` (`MenuScreen` default) | Yes — extends `MenuScreen` since PR #9 |
 | Settings | `MenuItem.SETTINGS` | `drag volume, arrows adjust, esc back` | Yes |
 | Achievements | `MenuItem.ACHIEVEMENTS` | `a/d page, w/s row, f all/locked, esc back` | Yes — reworded by PR #23 |
@@ -235,19 +261,34 @@ Checked against `main` (`c54ba99`) on 19 November.
 | Cash out | `"Level N ..."` | `space risk it, esc cash out and end run` | Yes — fixed by PR #25 |
 | Shop | `MenuItem.SHOP` | `arrows/click select, c coins, v diamonds, esc back` | Yes |
 | Game | — | `p pause` / `w+s/arrows move, space select, p resume` | Yes — fixed by PR #24 |
+| Run summary | `"Game Over"`, green, hand-drawn with `drawCenteredBigString` | `Press Space to play again, Escape to exit`, hand-drawn with `drawCenteredRegularString` | **No** — rules 1, 2 and 3 |
 
-Eight of the nine follow the rules. All five violations listed here on
-11 November are closed: Shop, both Game hints (PR #24), Cash out (PR #25) and
-Tutorial (PR #16).
+Nine of the ten follow the rules. The title screen's exit confirm hint, the
+last of the five violations listed on 11 November, was closed by PR #34.
 
 ### What is wrong right now
 
-1. **`TitleScreen.java:250`** — the exit confirmation footer reads
-   `arrows to choose, space ok, esc cancel`. `arrows to choose` is
-   `<key> to <what it does>`, which rule 3 does not allow; the other two items
-   on the same line already follow it. Reachable by pressing ESC on the title
-   screen. This was missed by the 5 November audit, which recorded both of the
-   title screen's hint strings but marked the screen compliant.
+1. **`DrawManager.drawGameOver`, called from `ScoreScreen.java:174`** — the run
+   summary draws its own title and footer instead of going through the shared
+   helpers. `drawCenteredBigString` puts the title wherever the screen asks
+   rather than at `height / 8` (rule 1), and `"Game Over"` is title case where
+   rule 1 asks for sentence case. The footer goes through
+   `drawCenteredRegularString` at `height / 2` plus ten line-heights instead of
+   `drawKeyHints` (rule 2), and it is coloured green or grey by hand rather
+   than grey (rule 5). The wording
+   `Press Space to play again, Escape to exit` breaks rule 3 three ways: it is
+   capitalised, `Space to play again` is `<key> to <what it does>`, and
+   `Escape` should be `esc`.
+
+   PR #32 replaces all of it with `drawRunSummaryHeader`, which calls
+   `drawScreenTitle` and `drawKeyHints`. Open as of 21 November.
+
+2. **This screen was not in the table until today.** It passed the 5 November
+   audit, the 11 November audit and the 19 November refresh because nobody had
+   listed it, not because anybody checked it. The three audits each compared
+   the table against the code and the table was the wrong population. A screen
+   that draws a title or a footer belongs in this table even when it is not a
+   menu screen — that is the only thing that would have caught it.
 
 `GameScreen.java` is a shared file, so a pull request touching it needs 혁준 as
 a reviewer.
