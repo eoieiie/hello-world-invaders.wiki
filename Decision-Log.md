@@ -576,7 +576,9 @@ selections.
 
 - Author: Jaeone Park (screen-rules owner)
 - Date: 2026-11-19
+- Status: **Accepted**
 - Written into: [[Screen Rules]], rule 7
+- Review date: 2026-11-24
 
 Sprint 3 is a polish sprint and eight people are writing animation at once, so
 timings had to be settled before the work rather than reconciled after it.
@@ -602,3 +604,64 @@ Colours do not change. Rule 5 still decides them and motion only moves alpha.
 Recorded as rule 7 on [[Screen Rules]]. The current-state table was refreshed
 in the same edit: all five violations it had listed since 11 November are
 closed, and one new one is open — the title screen's exit confirmation hint.
+
+(Updated 21 November. PR #34 closed that hint. The table now carries the run
+summary instead, which had never been listed on it at all. See the 21 November
+entry below.)
+
+## Counters stay linear, and a screen's own motion waits for the fade
+
+- Author: Jaeone Park (screen-rules owner)
+- Date: 2026-11-21
+- Status: **Accepted**
+- Written into: [[Screen Rules]], rule 7
+- Review date: 2026-11-24
+
+### Context
+
+Reviewing #32 (run summary counters) turned up two questions that rule 7 as
+written on 19 November did not answer. Hyeokjun raised both and left the first
+to me as rules owner.
+
+### Decision 1: digit counters are linear
+
+Rule 7's curve table puts "anything arriving" on `easeOut`, and a counter
+arriving at its final value fits that wording. It is still the wrong curve.
+Easing a number makes its last increments crawl, so the figure reads as stuck
+just short of its target — the player is reading digits, not watching motion,
+and a clean stop is better than a soft one. Rule 7 now names counters as a
+second exception, next to the impact clause added on 19 November after PR #33.
+
+The pattern is deliberate: the rule holds, the exception is named, and the
+reason sits on the page instead of in a pull request thread where the next
+reviewer will not find it.
+
+### Decision 2: a screen's own motion starts after the fade
+
+PR #36 made `Frame.setScreen` begin a 300 ms fade from black before `run()`
+returns. I did not think that through for screens that start animating at the
+top of `run()`, and #32 is the first one.
+
+Measured on the run summary: during the first row's full 300 ms count-up the
+screen is 50% black on average. At 100 ms the overlay is still 85% black while
+the counter is already a third done, and the row lands on its final value at
+the millisecond the fade clears. The first row's animation is effectively
+invisible.
+
+A screen's own clock now starts `ScreenTransition.DURATION_MILLIS` after
+`run()` begins, taken from the constant rather than a literal 300, so it
+follows the fade if the fade ever changes.
+
+### Consequence: HW-119 is not optional
+
+That offset puts the run summary's four 300 ms rows at 1.5 s. Rule 7 calls
+anything over a second a cutscene and asks for a skip key — a line the 1.2 s
+version had already crossed without anyone noticing. Leaving the screen early
+with space or esc is not a skip; it exits instead of revealing the numbers. So
+HW-119, space skips the game over animation, is what keeps this screen inside
+rule 7, and it needs to land before the freeze on 24 November.
+
+### Credit
+
+Both were found by Hyeokjun on #32. The second is a defect in my own #36, not
+in #32.
