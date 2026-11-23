@@ -1,5 +1,19 @@
 # Weekly Updates
 
+## Week of 2026-11-17 — Sprint 3
+
+| Member | Done | Blocked | Summary |
+| --- | --- | --- | --- |
+| Byeongjoo Hwang | Merged distinct background colours for Stages 1–10 (HW-115, PR #35), fixed the frozen stars, and asked Junwoo to take the HUD cleanup (HW-118). | - | Resolved the star movement issue found in review. Next up are the Sprint 3 review, feature freeze, and art direction note. |
+| Junwoo Kang | Merged the SFX volume preview (HW-39, PR #29), created the first-run tutorial ticket (HW-104), proposed a game-speed option, and gave feedback on boss-mode diamond rewards (HW-70, PR #31). | - | Took ownership of HUD cleanup (HW-118) and will share the new score and lives positions with Yongtae for HW-114. |
+| Hyeokjun Lee | Merged both pause fixes (HW-66, PR #21 and HW-68, PR #22). Reviewed PRs #24, #27, #30, #31, and #33, approved #31, requested a fix for the frozen stars in #35, and created HW-105. | - | Next up is vertical ship movement within the bottom band, with tests for both edges. |
+| Yongtae Kim | Approved the SFX volume preview (HW-39, PR #29). | | Owns score and lives highlights (HW-114), which will use the positions from Junwoo’s HUD cleanup. |
+| Myeongho Song | Added the boss practice stage (HW-70, PR #31) and measured Sprint 3 code quality metrics (HW-116). | - | Next up is testing PMD and applying it to the repository. |
+| Jaeone Park | Published motion rules as Screen Rule 7 (HW-110), recorded the rationale in the Decision Log, and updated the screen audit. Fixed the exit hint (HW-112, PR #34, merged), opened the screen fade and shared Easing PR with 10 tests and a clip (HW-111, PR #36), and reviewed PRs #31, #33, and #35. | - | The motion rules and shared easing functions give the team a common basis for animation work. |
+| Taehyun Bak | | | |
+| Junhyeok Han | Opened the run summary PR with eight tests (HW-100, PR #32) and registered the selected idea to skip the game-over animation with Space (HW-119). | - | Next up are run summary verification, the skip control, and Sprint 3 release preparation. |
+| Changyong Woo | Backed up the KakaoTalk and Slack logs (HW-108), updated the Sprint Log (HW-107), and playtested stage intros and wave pacing for HW-109. | - | Identified where to shorten stage intros and speed up early waves. The team’s Wiki update (HW-106) is next. |
+
 ## Week of 2026-11-10 — Sprint 2
 
 | Member | Done | Blocked | Summary |
