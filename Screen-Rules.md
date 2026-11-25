@@ -180,7 +180,23 @@ Start a screen's own motion `ScreenTransition.DURATION_MILLIS` after `run()`
 begins, taken from the constant and not a literal 300. Then add that offset to
 your total before checking it against the one-second line above: the run
 summary's four 300 ms rows are 1.2 s already and 1.5 s with the offset, so it
-needs the skip key that clause asks for. (Added 21 November.)
+needs the skip key that clause asks for. (Added 21 November. Outcome, 25
+November: #45 took the offset, #32 merged without it, so the run summary's
+counters still start with the fade. Both sequences are listed as exceptions
+below.)
+
+**Named exceptions.** Two sequences on `main` run over the one-second line
+with no skip key. They are written down here rather than left for the next
+reviewer to rediscover.
+
+| Sequence | Length | Why it stands |
+|---|---|---|
+| Level entry | 1200 ms | `GameScreen.STAGE_INTRO_MS`: a 600 ms warp on the Slow step and 600 ms of stage label, with input held for the whole of it. PR #45 cut this down from a 6000 ms countdown, so it is already five times shorter than what the clause was written against, and asking for a skip key as well on the day before the freeze would have cost more than it was worth. |
+| Run summary counters | 1200 ms | Four rows at the Normal step, from PR #32. PR #38 adds `space skip to results`, but that skips the game over animation on `GameScreen`; it does not reach these counters on `ScoreScreen`. |
+
+Neither is a licence to add a third. A new sequence over a second still needs
+the skip key the clause above asks for, and anything that wants to join this
+table needs a reason in it. (Added 25 November.)
 
 #### Easing
 
