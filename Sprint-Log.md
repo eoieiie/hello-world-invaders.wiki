@@ -1,5 +1,30 @@
 # Sprint Log
 
+## 2026-11-24 (Tue) — Sprint 4 planning: feature freeze, quality checks, and final evidence
+
+Decided:
+
+- Freeze features at 09:00 on November 24 and tag `v0.3.0` before merging any refactoring PRs. Use this tag as the baseline for the final quality comparison.
+- Open final code PRs by **Sunday, November 29 at 22:00**. Reserve November 30 for reviews and merges. Release `v1.0` on **December 1** to close development.
+- Keep game behaviour consistent during refactoring. Add a test first where coverage is missing, keep each PR focused on one method where practical, and record its complexity before and after the change.
+- Create individual Sprint 4 Jira items with estimates and log actual hours when closing them.
+
+| Member | Final development and evidence responsibilities |
+| --- | --- |
+| Hyeokjun | Refactor `GameScreen.update()` and `GameScreen.draw()`, starting from complexity scores of 46 and 24. |
+| Jaeone | Refactor `WarpIn.drawWarp()` (38). Select 5–8 reviews for folder `02` and explain what each review changed. |
+| Taehyun | Refactor `ItemDefinitions.validateDefinitions()` (38). Prepare a short gameplay clip and class diagram for folder `08`. |
+| Junwoo | Refactor `ShipSelectScreen.drawInfo()` (25). Prepare the final presentation with Byeongjoo. |
+| Myeongho | Add unit tests for economy and shop classes. Measure `v0.3.0` and `v1.0` using the same method and save the comparison table and CSV files in folder `04`. |
+| Yongtae | Add tests for core gameplay classes and complete the Test Records, final `v1.0` coverage report, and CI evidence in folder `03`. |
+| Junhyeok | Tag `v0.3.0` at the freeze and `v1.0` on December 1. Prepare the release evidence and final README in folders `05` and `11`. |
+| Changyong | Take over unit tests for item classes from Yongtae. Playtest the frozen build, report reproducible bugs, and save the Slack and KakaoTalk backups and Sprint Log in `06_meetings_chat_PRIVATE`. |
+| Byeongjoo | Capture baseline coverage on `v0.3.0` and collect CI, Jira, review, gameplay, and project management evidence. Coordinate the final presentation. |
+
+- Use the shared Drive for final evidence. Follow `00_READ_ME_FIRST` for file names, source links, and folder assignments. Keep private chat records in folder `06`.
+- Upload one personal retrospective and AI usage note per member to `09_retro_ai_usage` by **December 2**. For AI-assisted work, use the shared guide, define the completion criteria and deadline, and verify the output against source records or by running the game and tests. Each member remains responsible for the final decisions. Automating repetitive work is an optional example to document.
+- Byeongjoo and Junwoo begin preparing the presentation on **December 3**. Other members help collect supporting evidence. Rehearsals are scheduled for December 6 and 7, ahead of the December 8 presentation.
+
 ## 2026-11-17 (Tue) — Sprint 3 planning: gameplay pace and visual feedback
 
 Decided:
