@@ -661,6 +661,14 @@ with space or esc is not a skip; it exits instead of revealing the numbers. So
 HW-119, space skips the game over animation, is what keeps this screen inside
 rule 7, and it needs to land before the freeze on 24 November.
 
+(Corrected 25 November. That last sentence is wrong. #38 landed on time, but
+it adds `space skip to results` to the game over animation on `GameScreen`
+and does not reach the counters on `ScoreScreen`, so the run summary has no
+skip key either way. #32 also merged without the offset, so its sequence is
+1.2 s rather than 1.5 s. #45 did take the offset. Both sequences are now
+listed as named exceptions under rule 7's duration section, with the reason
+each one stands, rather than being left as a clause nothing satisfies.)
+
 ### Credit
 
 Both were found by Hyeokjun on #32. The second is a defect in my own #36, not
