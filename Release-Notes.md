@@ -1,5 +1,32 @@
 # Release Notes
 
+## v0.3.0 — Sprint 3 baseline — 2026-11-25
+
+This fixed snapshot is the starting point for Sprint 4 coverage and complexity measurements. The team included the already-approved stage pacing change in PR #45. Source [`3e5b4fa5800c3562092f494e436445d3b1f01aaa`](https://github.com/eoieiie/hello-world-invaders/commit/3e5b4fa5800c3562092f494e436445d3b1f01aaa). Published on 25 November 2026 KST. [HW-120](https://helloworld-invaders.atlassian.net/browse/HW-120)
+
+Download `Invaders.jar` and run `java -jar Invaders.jar` with Java 17 or newer. Use a clean folder for baseline measurements. Keep existing save files when moving an installed game to a new JAR.
+
+### Changes since v0.2.0
+
+- The run summary now counts up after the screen fade. Space reveals its totals. A separate fresh Space press can skip the game-over animation, and holding that press keeps the results screen open. Game over preserves the final score. [#32](https://github.com/eoieiie/hello-world-invaders/pull/32) · [#38](https://github.com/eoieiie/hello-world-invaders/pull/38) · [#46](https://github.com/eoieiie/hello-world-invaders/pull/46)
+- Shorter stage intros and faster early waves. The ship can also move within a vertical band, and the tutorial is shown on the first run. [#45](https://github.com/eoieiie/hello-world-invaders/pull/45) · [#43](https://github.com/eoieiie/hello-world-invaders/pull/43) · [#40](https://github.com/eoieiie/hello-world-invaders/pull/40)
+- Boss mode, hit effects, spread shots, stage backgrounds, screen fades and a clearer HUD with score and life feedback. [#31](https://github.com/eoieiie/hello-world-invaders/pull/31) · [#33](https://github.com/eoieiie/hello-world-invaders/pull/33) · [#27](https://github.com/eoieiie/hello-world-invaders/pull/27) · [#35](https://github.com/eoieiie/hello-world-invaders/pull/35) · [#36](https://github.com/eoieiie/hello-world-invaders/pull/36) · [#44](https://github.com/eoieiie/hello-world-invaders/pull/44) · [#42](https://github.com/eoieiie/hello-world-invaders/pull/42)
+- The release docs describe the bundled Silkscreen font. CI reports advisory method complexity and checks Jira key casing in branch names. [#37](https://github.com/eoieiie/hello-world-invaders/pull/37) · [#41](https://github.com/eoieiie/hello-world-invaders/pull/41) · [#26](https://github.com/eoieiie/hello-world-invaders/pull/26)
+
+### Verification
+
+- The build, smoke check and all **112 JUnit tests** passed on this commit in Java 17 CI. The release workflow passed on the same commit. [CI run](https://github.com/eoieiie/hello-world-invaders/actions/runs/45315277748) · [Release run](https://github.com/eoieiie/hello-world-invaders/actions/runs/45315277680)
+- The downloaded build matched GitHub's SHA-256 for asset 785445217. Archive integrity, Java 17 bytecode, the launch manifest, sprites, default scores and bundled font files were checked. On Windows with JDK 27, the JAR reached the title screen and loaded fonts and sprites during a 10-second clean-folder launch.
+- SHA-256 `770a142470ae2fb299bc2be49d219dffeb70c52022fd150d17afe7d3414c4156`. Size 6,075,976 bytes.
+
+### Scope of this snapshot
+
+Sprint 4 refactors, including PRs #47 and #48, are outside the baseline. The release check covered startup and the CI suite. Full gameplay, late stages and migration of existing saves remain unverified on this exact JAR.
+
+[GitHub release](https://github.com/eoieiie/hello-world-invaders/releases/tag/v0.3.0) · [Invaders.jar](https://github.com/eoieiie/hello-world-invaders/releases/download/v0.3.0/Invaders.jar) · [SHA256SUMS.txt](https://github.com/eoieiie/hello-world-invaders/releases/download/v0.3.0/SHA256SUMS.txt)
+
+---
+
 [Release v0.2.0](https://github.com/eoieiie/hello-world-invaders/releases/tag/v0.2.0)
 
 ## v0.2.0 — Sprint 2 — 2026-11-16
