@@ -2,6 +2,99 @@
 
 Owner: Byeongjoo. Updated every Monday by 23:00. Numbers come from Jira (estimates and logged hours) and GitHub (pull requests and Actions runs). Anything not recorded says so.
 
+## Sprint 3 (Nov 17 to Nov 24), read on Nov 27, 18:30 KST
+
+Sprint 3 closed on Nov 24 with 21 of 24 items Done. Three were moved to Sprint 4: HW-86 (Byeongjoo), HW-113 (Jaeone, review log) and HW-120 (Junhyeok, v0.3.0 release). The feature freeze held on Nov 24, 09:00. The last feature PR (#45) was approved before the freeze and merged at 11:50.
+
+### Pull requests opened in Sprint 3
+
+| PR | Author | First review after | Merged after | Changed lines |
+|---|---|---|---|---|
+| #32 | Junhyeok | 90.3 h (18.6 h after it left draft) | 143.4 h | 318 |
+| #33 | Taehyun | 14.1 h | 21.3 h | 286 |
+| #34 | Jaeone | 0.2 h | 0.2 h | 2 |
+| #35 | Byeongjoo | 0.1 h | 52.3 h | 311 |
+| #36 | Jaeone | 15.2 h | 15.2 h | 259 |
+| #37 | Junhyeok | 44.5 h | 63.5 h | 5 |
+| #38 | Junhyeok | 63.8 h (0.4 h after it left draft) | 71.9 h | 35 |
+| #39 | Yongtae | 2.1 h | closed, reopened as #42 | 290 |
+| #40 | Junwoo | 16.5 h | 16.6 h | 172 |
+| #41 | Myeongho | 21.1 h | 53.1 h | 209 |
+| #42 | Yongtae | 8.3 h | 10.9 h | 295 |
+| #43 | Hyeokjun | 0.1 h | 0.1 h | 151 |
+| #44 | Junwoo | 3.8 h | 5.3 h | 360 |
+| #45 | Changyong | 3.0 h | 44.9 h | 164 |
+| #46 | Taehyun | 0.6 h | 0.6 h | 40 |
+
+- 14 PRs merged, 1 closed: #39 used a lowercase key in its branch name and was reopened as #42. All nine people merged at least one PR opened this sprint.
+- First review: median 11.2 h, longest 90.3 h. Counted the same way over every merged PR, Sprint 1 was 3.5 h and Sprint 2 was 6.0 h.
+- **Missed the 24-hour rule once: #37 waited 44.5 h for its first review. The requested reviewer was Byeongjoo,** as with #18 in Sprint 2. #32 and #38 were drafts for most of their wait.
+- First review to merge: median 4.9 h (Sprint 2: 19.7 h).
+- PR size: median 191 changed lines, up from 54 in Sprint 2. Three PRs were over 300 lines (#32, #35, #44), none over 400.
+
+### CI (Nov 17 to Nov 23)
+
+| Workflow | Runs | Failed | Cause |
+|---|---|---|---|
+| CI (build, smoke, unit tests) | 45 | 0 | |
+| PR title | 61 | 2 | #39: lowercase key in the branch name. #42: title typed as `feat:add`, without the space. Both fixed by the author |
+| Release | 16 | 0 | |
+| Review reminder | 22 | 0 | Dry run, see below |
+| Method complexity (PMD, advisory, added Nov 21) | 1 | 0 | |
+
+- No CI failure for the second sprint in a row. Sprint 2 ended at 38 runs, 0 failed.
+- **The review reminder has never posted anything.** It only posts when the repository variable `PR_REMINDER_ENABLED` is set, and this repository has no variables: the setting did not come along when we moved repositories on Nov 3. The runs we opened (Nov 13, Nov 22, Nov 27) logged their reminders as `[Dry run]`, for example for #18 on Nov 13 and for #37, #40, #41 and #42 on Nov 22, and no PR has a reminder comment. Our Nov 8 reading, that it had never needed to ping anyone, stopped being true in Sprint 2. See [[Automation Evaluation]].
+
+### Hours (read on Nov 27; each item is counted once, in the sprint where it was closed)
+
+| Person | Sprint 1 estimate | Sprint 1 logged | Sprint 2 estimate | Sprint 2 logged | Sprint 3 estimate | Sprint 3 logged |
+|---|---|---|---|---|---|---|
+| Byeongjoo | 6.0 h | 5.0 h | 4.0 h | 4.0 h | 4.0 h | 4.7 h |
+| Junwoo | 5.5 h | 3.4 h | 1.0 h | 0.4 h | 6.0 h | 2.0 h |
+| Hyeokjun | 6.0 h | 5.3 h | 2.0 h | 2.0 h | 3.0 h | 2.0 h |
+| Yongtae | 5.0 h | 4.0 h | 5.0 h | 3.5 h | 3.0 h | 3.0 h |
+| Myeongho | 5.0 h | 0.0 h | 2.0 h | 3.0 h | 4.0 h | 1.0 h |
+| Jaeone | 6.0 h | 4.3 h | 5.0 h | 3.7 h | 5.5 h | 5.7 h |
+| Taehyun | 7.5 h | 5.2 h | 4.0 h | 1.0 h | 4.5 h | 3.9 h |
+| Junhyeok | 5.5 h | 4.5 h | 3.0 h | 0.2 h | 4.5 h | 0.7 h |
+| Changyong | 4.0 h | 2.5 h | 5.0 h | 4.0 h | 5.0 h | 2.0 h |
+| Total | 50.5 h | 34.2 h | 31.0 h | 21.8 h | 39.5 h | 24.9 h |
+
+- Numbers differ a little from the Sprint 2 table below, because items that were carried over (HW-86, HW-88, HW-96) are now counted where they were closed. HW-70 (Myeongho, boss stage, 2.0 h) and HW-81 (Junhyeok) were Done outside any sprint and are not in the table.
+- Logged time was 68%, 70% and 63% of the estimate in Sprints 1, 2 and 3.
+- Done items with hours: Sprint 1, 33 of 35; Sprint 2, 24 of 25; Sprint 3, 19 of 21 (HW-109 and HW-117 have none). At the close of Sprint 1 it was 26 of 35 (experiment E3).
+- **The workload rule cannot be used as written.** It says to move work when someone is under 4.5 h or over 7.5 h for two sprints. Seven of nine people logged under 4.5 h in both Sprint 2 and Sprint 3, and nobody was over 7.5 h. Either the 6 h weekly plan is more than the work takes, or hours are under-logged: for example, 0.7 h is logged in Sprint 3 against two feature PRs (#32, #38). Jira alone cannot tell us which, so workload is read together with the table below.
+
+### Merged PRs and reviews per person (Nov 3 to Nov 27, 18:20 KST)
+
+| Person | Merged PRs | PRs reviewed |
+|---|---|---|
+| Yongtae | 4 | 20 |
+| Hyeokjun | 4 | 13 |
+| Jaeone | 7 | 13 |
+| Byeongjoo | 4 | 10 |
+| Taehyun | 6 | 5 |
+| Changyong | 2 | 3 |
+| Myeongho | 2 | 2 |
+| Junwoo | 4 | 1 |
+| Junhyeok | 8 | 1 |
+
+- All 41 merged PRs had a review from someone else before merge.
+- Reviews are uneven: three people did 46 of the 68 reviews, and two people reviewed one PR each. Authoring is spread more evenly, 2 to 8 merged PRs each. For the remaining PRs, reviews go first to the people with the fewest.
+
+### Weekly check-ins
+
+- Sprint 2 (Nov 13): 2 of 9 posted on Friday, 5 more over the weekend, 1 on Tuesday. One was not found in the channel.
+- Sprint 3 (Nov 20): 6 of 9 posted on Friday, 2 more on Saturday. One was not found in the channel.
+
+### Delivery
+
+- v0.2.0 was published on Nov 16. v0.3.0 was published on Nov 25 from the freeze commit (3e5b4fa), one day after the sprint closed. It is the "before" point for the Sprint 4 quality comparison.
+- Baseline on v0.3.0: 112 unit tests, line coverage 18.6%, branch coverage 11.5% (JaCoCo). Complexity numbers are on [[Quality Metrics]].
+- The `latest` jar was rebuilt on every merge: 16 release runs, 0 failed.
+
+---
+
 ## Sprint 2 (Nov 10 to Nov 17), read on Nov 16, 10:30 KST
 
 ### Pull requests opened in Sprint 2
