@@ -70,15 +70,15 @@ Test classes added after 2026-11-17. Each row names the PR that added it.
 | ItemInventoryTest (4 tests) | HW-141 | #51 | Boundary values (index -1 and capacity, last free slot), invalid input (storing in an occupied slot) | A failed operation keeps the player's items; consuming frees only its own slot | Passed in CI | 2026-11-27 |
 | ItemEffectSystemTest (2 tests) | HW-141 | #51 | Boundary values (Rapid Fire at its stack limit), equivalence partitioning (stage-only vs run-wide effects) | A pickup over the limit is rejected; level end removes Boost and keeps Rapid Fire stacks | Passed in CI | 2026-11-27 |
 | LevelClearCollectTest (3 tests) | HW-130 | #52 | Regression test, boundary values (stack at its limit, full inventory) | Drops left on the field at level clear are collected, turned into score at the limit, or cleared if they do not fit | Passed in CI | 2026-11-27 |
-| Economy and shop tests | | | | | not merged yet | |
-
-The last row is a placeholder for the sprint 4 economy and shop tests by
-Myeongho. It is filled in after the PR is merged.
+| CurrencyManagerTest (3 tests) | HW-144 | #54 | Boundary values (spending exactly the balance, one coin more than the balance), functional testing (adding and spending) | Adding and spending change the balance correctly; spending more than the balance fails and keeps it; spending exactly the balance leaves 0 | Passed in CI | 2026-11-28 |
+| PurchaseManagerTest (3 tests) | HW-144 | #54 | Boundary values (balance one coin below the price, exactly the price), equivalence partitioning (enough vs not enough coins) | A purchase takes the price and grants the item; with too few coins it returns INSUFFICIENT_FUNDS and changes nothing; the exact price is enough | Passed in CI | 2026-11-28 |
 
 ### Evidence (sprint 3 and 4)
 - Main at 3e5b4fa (#45): the CI "Unit tests" job passed (the log does not print a test count),
   https://github.com/eoieiie/hello-world-invaders/actions/runs/45315277748 (2026-11-24)
 - Main at 8548c10 (#52), after #47, #48, #50 and #51: the CI "Unit tests" job passed,
   https://github.com/eoieiie/hello-world-invaders/actions/runs/45985392234 (2026-11-27)
-- Local run on main at 8548c10: `./gradlew clean test`, 152 tests, 0 failures, 0 errors (2026-11-27)
+- Main at 271f099 (#54), after the economy and shop tests: the CI "Unit tests" job passed,
+  https://github.com/eoieiie/hello-world-invaders/actions/runs/46160482317 (2026-11-28)
+- Local run on main at 271f099: `./gradlew clean test`, 158 tests, 0 failures, 0 errors (2026-11-29)
 - Local run on tag v0.3.0 (3e5b4fa): `./gradlew clean test`, 112 tests, 0 failures, 0 errors (2026-11-26)
