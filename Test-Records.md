@@ -72,6 +72,10 @@ Test classes added after 2026-11-17. Each row names the PR that added it.
 | LevelClearCollectTest (3 tests) | HW-130 | #52 | Regression test, boundary values (stack at its limit, full inventory) | Drops left on the field at level clear are collected, turned into score at the limit, or cleared if they do not fit | Passed in CI | 2026-11-27 |
 | CurrencyManagerTest (3 tests) | HW-144 | #54 | Boundary values (spending exactly the balance, one coin more than the balance), functional testing (adding and spending) | Adding and spending change the balance correctly; spending more than the balance fails and keeps it; spending exactly the balance leaves 0 | Passed in CI | 2026-11-28 |
 | PurchaseManagerTest (3 tests) | HW-144 | #54 | Boundary values (balance one coin below the price, exactly the price), equivalence partitioning (enough vs not enough coins) | A purchase takes the price and grants the item; with too few coins it returns INSUFFICIENT_FUNDS and changes nothing; the exact price is enough | Passed in CI | 2026-11-28 |
+| GameScreenUpdateTest (20 tests) | HW-135 | #55 | Characterization test (written before update() was split, unchanged after), state transition (pause, game over, level clear, screen end), boundary values (side borders, key debounce, finish delay) | One frame of update() moves, fires, pauses, ends the game and pays level rewards the same way before and after the split | Passed in CI | 2026-11-29 |
+| LevelClearDiamondsTest (3 tests) | HW-135 | #55 | Equivalence partitioning (normal play vs boss practice, boss levels vs other levels) | Normal play pays the level number; boss practice pays a fixed amount for the two boss levels and nothing for others | Passed in CI | 2026-11-29 |
+| GameScreenDrawTest (17 tests) | HW-136 | #56 | Characterization test (written before draw() was split, unchanged after; checks pixel colours in known places), state-based testing (playing, paused, stage intro, game over, achievement popup) | Each state draws what it should and hides what it should not, before and after the split | Passed in CI | 2026-11-29 |
+| ShipSelectDrawInfoCharacterizationTest (18 tests) | HW-142 | #53 | Characterization test (text and colours shown before the refactor), equivalence partitioning (owned, locked and limited items; upgrades and effects on, off and not in the shop) | The ship select info panel shows the same text and colours in every state after the refactor | Passed in CI | 2026-11-30 |
 
 ### Evidence (sprint 3 and 4)
 - Main at 3e5b4fa (#45): the CI "Unit tests" job passed (the log does not print a test count),
@@ -80,5 +84,7 @@ Test classes added after 2026-11-17. Each row names the PR that added it.
   https://github.com/eoieiie/hello-world-invaders/actions/runs/45985392234 (2026-11-27)
 - Main at 271f099 (#54), after the economy and shop tests: the CI "Unit tests" job passed,
   https://github.com/eoieiie/hello-world-invaders/actions/runs/46160482317 (2026-11-28)
-- Local run on main at 271f099: `./gradlew clean test`, 158 tests, 0 failures, 0 errors (2026-11-29)
+- Main at 52b400e (#53), after #49, #55 and #56: the CI "Unit tests" job passed,
+  https://github.com/eoieiie/hello-world-invaders/actions/runs/46337506618 (2026-11-30)
+- Local run on main at 52b400e: `./gradlew clean test`, 216 tests, 0 failures, 0 errors (2026-11-30)
 - Local run on tag v0.3.0 (3e5b4fa): `./gradlew clean test`, 112 tests, 0 failures, 0 errors (2026-11-26)
