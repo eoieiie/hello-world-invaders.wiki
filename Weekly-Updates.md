@@ -1,5 +1,19 @@
 # Weekly Updates
 
+## Week of 2026-11-24 — Sprint 4
+
+| Member | Done | Blocked | Summary |
+| --- | --- | --- | --- |
+| Byeongjoo Hwang | Closed Sprint 3, started Sprint 4, and set up the shared evidence folder. Reviewed #37, #41, #44, #45, and #51. Recorded the v0.3.0 baseline (112 tests, 18.6% line coverage) and collected Jira, CI, and review records. | - | Confirmed `52b400e` as the final commit for v1.0 and the basis for both coverage and quality measurements. |
+| Junwoo Kang | Merged the first-run tutorial (HW-104, #40) and HUD cleanup (HW-118, #44), with six new tests. Created HW-142 for the `ShipSelectScreen.drawInfo()` refactor. | - | Planned to refactor `drawInfo()` and review #49 and both `GameScreen` refactors. |
+| Hyeokjun Lee | Merged vertical ship movement (HW-105, #43) and reviewed #35, #40, #45, and #48. Opened separate refactor PRs for `GameScreen.update()` (HW-135, complexity 50 → 5) and `draw()` (HW-136, 28 → 6). | - | All 20 `update()` tests and 17 `draw()` tests passed against the original code before refactoring. CI passed on both PRs. |
+| Yongtae Kim | Merged HUD feedback for score and life changes (#42). Confirmed that CI passed on `52b400e` and all 216 tests passed locally. | - | Reported core gameplay tests for `GameState`, `BulletPool`, and `EnemyShipFormation` under HW-124 (#50). Received approval to measure final coverage on `52b400e` (HW-127). |
+| Myeongho Song | | | |
+| Jaeone Park | Reported that #47 was blocked despite approval and passing checks. | | Byeongjoo identified an unresolved review conversation as the cause. Taehyun later confirmed that #47 merged. |
+| Taehyun Bak | Merged the `ItemDefinitions.validateDefinitions()` refactor (HW-128, #47, complexity 34 → 2, 11 tests) and the fix for items lost at level clear (HW-130, #52, three tests). Logged actual hours for both items. | Security software blocks screen recording. Will try Game Bar or OBS and ask a teammate to record if needed. | Preparing the v1.0 gameplay clip and class diagram for folder `08` (HW-129), followed by the retrospective and AI usage note for folder `09`. |
+| Junhyeok Han | Published and verified v0.3.0, added release notes and CI evidence, merged the README (#49), and approved #53, #55, and #56. Confirmed that all 216 tests passed with the three refactors combined. | - | On November 30, Byeongjoo requested that Junhyeok tag and publish v1.0 from `52b400e` one day earlier than planned. |
+| Changyong Woo | Updated the Sprint Log (HW-138) and received approval for the PR adding six item inventory and effect tests (HW-141). | - | Preparing the Wiki weekly update (HW-137), playtesting the frozen build and filing bugs (HW-140), and backing up Slack and KakaoTalk logs (HW-139). |
+
 ## Week of 2026-11-17 — Sprint 3
 
 | Member | Done | Blocked | Summary |
