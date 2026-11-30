@@ -7,7 +7,6 @@
 | Measurement Date | 2026-11-10 |
 | Method-Level Cyclomatic Complexity Measurement | SonarQube Community|
 | Java Analyzer | SonarJava 8.46 (build 59609) |
-| Scanner | SonarScanner CLI 8.3.1.16491 |
 | Analysis Scope | `src/**/*.java`, 82 production source files |
 | Analysis Rule | `java:S1541` (Methods should not be too complex) |
 | Rule Threshold | `Threshold=0` — configured for collecting complexity scores |
@@ -179,3 +178,61 @@ These percentages describe changed-method measurements across commits, not the c
 Sprint 2 used SonarQube for project-wide analysis, while this measurement uses PMD for changed methods only. Although both reports group results as ≤ 10 and > 10, the tools and analysis scopes differ. The totals and percentages should therefore not be treated as a direct increase or decrease from Sprint 2.
 
 Project-wide quality issue counts, production code lines, and duplication rate were not measured in this run.
+
+## Final Before(v0.3.0) / After(v1.0) Comparison
+
+- **Measurement Date:** 2026-11-30
+- Measurement Scope: Full production-code at `v0.3.0` (`3e5b4fa`) and `v1.0` (`52b400e`)
+- **Measurement Tools:** SonarQube Community Build, SonarJava
+- **Compilation Environment:** JDK 17
+- **Analysis Scope:** Production code in `src/**/*.java`, excluding test code
+- **Method Complexity Collection Settings:** `java:S1541`, `Threshold=0`
+
+Both versions were analyzed using the same tools, settings, and scope. Complexity scores were collected from actual S1541 issue messages. The threshold of 0 was used for measurement purposes and does not represent a code quality target.
+
+Regular methods include explicitly declared methods with bodies, including methods in inner and anonymous classes.
+
+### Project-Wide Results
+
+Change is calculated as **After − Before**.
+
+| Metric | Before: v0.3.0 | After: v1.0 | Change |
+|---|---:|---:|---:|
+| Production Java files | 92 | 92 | 0 |
+| Lines of production code | 14,051 | 14,203 | +152 |
+| Total cyclomatic complexity | 3,365 | 3,409 | +44 |
+| Code duplication rate | 0.6% | 0.6% | 0 percentage points |
+| Regular methods analyzed | 1,060 | 1,110 | +50 |
+| Regular methods with complexity ≤ 10 | 1,020 | 1,073 | +53 |
+| Regular methods with complexity > 10 | 40 | 37 | −3 |
+| Percentage of regular methods with complexity ≤ 10 | 96.23% | 96.67% | +0.44%p |
+| Percentage of regular methods with complexity > 10 | 3.77% | 3.33% | −0.44%p |
+
+Total cyclomatic complexity is SonarQube's project-level metric. Separately, the sum of regular-method complexity, excluding constructors, was **3,095 before** and **3,138 after**.
+
+### Refactored Methods
+
+| File | Method | Before | After | Change |
+|---|---|---:|---:|---:|
+| `src/screen/GameScreen.java` | `update()` | 57 | 5 | −52 |
+| `src/screen/GameScreen.java` | `draw()` | 30 | 6 | −24 |
+| `src/engine/WarpIn.java` | `drawWarp(...)` | 38 | 2 | −36 |
+| `src/item/ItemDefinitions.java` | `validateDefinitions()` | 38 | 2 | −36 |
+| `src/screen/ShipSelectScreen.java` | `drawInfo()` | 25 | 3 | −22 |
+
+The Before values were measured again on `v0.3.0`, rather than copied from the initial measurement results. In particular, `GameScreen.update()` and `draw()` had changed since the initial measurement.
+
+Among the newly extracted methods, the following two still exceeded complexity 10.
+
+| File | Method | After Complexity |
+|---|---|---:|
+| `src/item/ItemDefinitions.java` | `followsRules(ItemInfo)` | 12 |
+| `src/screen/ShipSelectScreen.java` | `status()` | 14 |
+
+### Interpretation
+
+The individual complexity of all five targeted methods decreased. Across the project, the number of regular methods with complexity greater than 10 also **decreased from 40 to 37**.
+
+Both versions used the same SonarQube measurement method. These results should not be directly compared with Sprint 3's PMD-based changed-method measurements or the initial SonarQube Cloud issue count.
+
+Test coverage was not measured in this source code analysis.
