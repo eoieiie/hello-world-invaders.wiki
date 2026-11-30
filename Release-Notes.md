@@ -1,5 +1,34 @@
 # Release Notes
 
+## v1.0 — Final release — 2026-11-30
+
+This fixed build is Team Hello World's final release for CSE2024 and the source for the final coverage and complexity measurements. The team confirmed `52b400e` as the cutoff on 30 November 2026 KST. [Source commit](https://github.com/eoieiie/hello-world-invaders/commit/52b400e4b44703e3c4b7cc0946c6660e1aa26ad3) · [HW-134](https://helloworld-invaders.atlassian.net/browse/HW-134)
+
+Download `Invaders.jar` and run `java -jar Invaders.jar` with Java 17 or newer. Keep the files next to the JAR when upgrading an existing game. Use a clean folder for a fresh profile.
+
+### Changes since v0.3.0
+
+- Falling items are collected when a stage is cleared. [#52](https://github.com/eoieiie/hello-world-invaders/pull/52)
+- Refactored the Warp In drawing, item definition validation, gameplay update, gameplay draw and ship information rendering. The corresponding PRs include tests that capture existing behavior. [#48](https://github.com/eoieiie/hello-world-invaders/pull/48) · [#47](https://github.com/eoieiie/hello-world-invaders/pull/47) · [#55](https://github.com/eoieiie/hello-world-invaders/pull/55) · [#56](https://github.com/eoieiie/hello-world-invaders/pull/56) · [#53](https://github.com/eoieiie/hello-world-invaders/pull/53)
+- Added tests for core gameplay, item inventory and effects, and the economy and shop. [#50](https://github.com/eoieiie/hello-world-invaders/pull/50) · [#51](https://github.com/eoieiie/hello-world-invaders/pull/51) · [#54](https://github.com/eoieiie/hello-world-invaders/pull/54)
+- Updated the README with launch instructions, controls, save locations and project records. [#49](https://github.com/eoieiie/hello-world-invaders/pull/49)
+
+### Verification
+
+- Java 17 CI passed the build, startup smoke check and all **216 JUnit tests**, with zero failed or skipped. The release build passed on the same commit. [CI and coverage artifact](https://github.com/eoieiie/hello-world-invaders/actions/runs/46337506618) · [Release build](https://github.com/eoieiie/hello-world-invaders/actions/runs/46337506606)
+- SHA-256 `296a7437261b9090cb64eb7f243fddfe5c69371706d28a2e8b8d47d1c7a69ea0`. Size 6,078,466 bytes. The JAR passed archive integrity and Java 17 bytecode checks. A clean Windows run with JDK 27 loaded fonts and sprites and reached the title screen.
+
+### Known behavior and test scope
+
+- With an empty upgrade list, Customize still shows the locked-item message. [PR #53 review](https://github.com/eoieiie/hello-world-invaders/pull/53#pullrequestreview-6098707991)
+- The release check covered startup and the automated suite. Full gameplay, all late stages and migration of existing saves remain unverified on this JAR.
+
+[Compare with v0.3.0](https://github.com/eoieiie/hello-world-invaders/compare/v0.3.0...52b400e4b44703e3c4b7cc0946c6660e1aa26ad3)
+
+[GitHub release](https://github.com/eoieiie/hello-world-invaders/releases/tag/v1.0) · [Invaders.jar](https://github.com/eoieiie/hello-world-invaders/releases/download/v1.0/Invaders.jar) · [SHA256SUMS.txt](https://github.com/eoieiie/hello-world-invaders/releases/download/v1.0/SHA256SUMS.txt)
+
+---
+
 ## v0.3.0 — Sprint 3 baseline — 2026-11-25
 
 This fixed snapshot is the starting point for Sprint 4 coverage and complexity measurements. The team included the already-approved stage pacing change in PR #45. Source [`3e5b4fa5800c3562092f494e436445d3b1f01aaa`](https://github.com/eoieiie/hello-world-invaders/commit/3e5b4fa5800c3562092f494e436445d3b1f01aaa). Published on 25 November 2026 KST. [HW-120](https://helloworld-invaders.atlassian.net/browse/HW-120)
